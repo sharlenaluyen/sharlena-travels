@@ -28,6 +28,7 @@
     --rose-lt: #E8C4B1;
     --muted:   #6B7B6D;
     --ink:     #2A2A2A;
+    --forest-2:color-mix(in srgb, var(--forest) 95%, var(--cream));
   }
 
   html { scroll-behavior: smooth; }
@@ -71,7 +72,7 @@
   .byline-cta {
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--cream);
     text-decoration: none;
@@ -81,7 +82,7 @@
     align-items: center;
     justify-content: center;
     line-height: 1.2;
-    border: 1px solid rgba(255,255,255,0.5);
+    border: 1px solid rgba(250,246,241,0.5);
     border-radius: 2px;
     transition: all 0.3s;
   }
@@ -99,7 +100,7 @@
   .byline-cta:hover {
     background: var(--rose);
     border-color: var(--rose);
-    color: white !important;
+    color: var(--cream) !important;
   }
 
   /* ── HERO ── */
@@ -119,7 +120,7 @@
       linear-gradient(to bottom, rgba(28,43,30,0.55) 0%, transparent 22%),
       linear-gradient(to top, rgba(28,43,30,0.82) 0%, rgba(28,43,30,0.3) 50%, rgba(28,43,30,0.1) 100%),
       url('assets/img/hotel/arrival-bed-suitcase.jpg') center / cover no-repeat,
-      linear-gradient(135deg, #b8a99a 0%, #c4b49e 25%, #d4c4ae 50%, #c8b89c 75%, #b4a48e 100%);
+      var(--sand);
     background-size: cover;
     background-position: center;
   }
@@ -142,7 +143,7 @@
     font-size: clamp(42px, 6vw, 88px);
     font-weight: 400;
     line-height: 1.06;
-    color: white;
+    color: var(--cream);
     margin-bottom: 28px;
     letter-spacing: -0.01em;
   }
@@ -154,7 +155,7 @@
     font-size: 16px;
     font-weight: 300;
     line-height: 1.7;
-    color: rgba(255,255,255,0.78);
+    color: rgba(250,246,241,0.78);
     max-width: 520px;
     margin-bottom: 40px;
   }
@@ -162,7 +163,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -170,7 +171,7 @@
   .hero-scroll-line {
     width: 40px;
     height: 1px;
-    background: rgba(255,255,255,0.3);
+    background: rgba(250,246,241,0.3);
     animation: scrollpulse 2s ease-in-out infinite;
   }
   @keyframes scrollpulse {
@@ -322,15 +323,15 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(13px, 1.5vw, 17px);
     font-style: italic;
-    color: white;
+    color: var(--cream);
     line-height: 1.4;
   }
   .overlay-type {
     margin-top: 10px;
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
   }
 
   /* ── MORE WORK (spec grid) ── */
@@ -344,15 +345,7 @@
   .grid-spec .grid-item:nth-child(6)  { grid-column: 1/6;  grid-row: 4 / span 2; }
   .grid-spec .grid-item:nth-child(7)  { grid-column: 6/13; grid-row: 4 / span 2; }
 
-  /* Simulated photo content */
   .grid-spec .grid-item:nth-child(3) .photo img { object-position: center 20%; }
-  .grid-spec .grid-item:nth-child(1)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 60% 40%, rgba(255,240,220,0.3) 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, rgba(100,80,60,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(2)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 40% 30%, rgba(220,240,220,0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(60,80,60,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(3)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 50%, rgba(255,245,230,0.4) 0%, transparent 60%); }
-  .grid-spec .grid-item:nth-child(4)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 30% 60%, rgba(255,240,210,0.35) 0%, transparent 55%); }
-  .grid-spec .grid-item:nth-child(5)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 60% 40%, rgba(200,220,200,0.3) 0%, transparent 50%); }
-  .grid-spec .grid-item:nth-child(6)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 40% 50%, rgba(255,240,220,0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(220,200,180,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(7)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 40%, rgba(220,240,220,0.25) 0%, transparent 55%); }
 
   /* ── CASE STUDY DOWNLOADS ── */
   .casestudy-docs {
@@ -371,10 +364,10 @@
     background: var(--forest);
     border-radius: 3px;
     text-decoration: none;
-    color: white;
+    color: var(--cream);
     transition: background 0.3s, transform 0.3s;
   }
-  .doc-card:hover { background: #26392a; transform: translateY(-3px); }
+  .doc-card:hover { background: var(--forest-2); transform: translateY(-3px); }
   .doc-tag {
     font-size: 10px;
     font-weight: 600;
@@ -393,12 +386,12 @@
   .doc-body {
     font-size: 14px;
     line-height: 1.7;
-    color: rgba(255,255,255,0.6);
+    color: rgba(250,246,241,0.6);
   }
   .doc-link {
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--rose-lt);
   }
@@ -437,7 +430,7 @@
   .deliverable-title {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--forest);
     margin-bottom: 12px;
@@ -458,8 +451,8 @@
     margin: 0 auto;
   }
   .process-section .section-label { color: var(--sage); }
-  .process-section .section-title { color: white; }
-  .process-section .section-header { border-color: rgba(255,255,255,0.1); }
+  .process-section .section-title { color: var(--cream); }
+  .process-section .section-header { border-color: rgba(250,246,241,0.1); }
   .process-steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -474,7 +467,7 @@
     position: absolute;
     right: -28px;
     top: 0;
-    color: rgba(255,255,255,0.15);
+    color: rgba(250,246,241,0.15);
     font-size: 20px;
   }
   .step:last-child::after { display: none; }
@@ -482,14 +475,14 @@
     font-family: 'Playfair Display', serif;
     font-size: 52px;
     font-weight: 400;
-    color: rgba(255,255,255,0.08);
+    color: rgba(250,246,241,0.08);
     line-height: 1;
     margin-bottom: 16px;
   }
   .step-title {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--rose-lt);
     margin-bottom: 12px;
@@ -497,7 +490,7 @@
   .step-body {
     font-size: 14px;
     line-height: 1.75;
-    color: rgba(255,255,255,0.55);
+    color: rgba(250,246,241,0.55);
   }
 
   /* ── ABOUT ── */
@@ -516,19 +509,11 @@
   .about-portrait {
     aspect-ratio: 4/5;
     border-radius: 3px;
-    background: linear-gradient(160deg, #c0b0a0 0%, #a89888 50%, #908070 100%);
+    background: var(--sand);
     background-size: cover;
     background-position: center top;
     position: relative;
     overflow: hidden;
-  }
-  .about-portrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 30%, rgba(255,240,220,0.3) 0%, transparent 50%),
-      radial-gradient(ellipse at 30% 80%, rgba(80,60,50,0.2) 0%, transparent 40%);
   }
   .about-portrait-label {
     position: absolute;
@@ -539,7 +524,7 @@
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
+    color: rgba(250,246,241,0.6);
     text-align: center;
   }
   .about-text .section-header { margin-bottom: 32px; }
@@ -569,7 +554,7 @@
   .about-tag {
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--forest);
     border: 1px solid rgba(28,43,30,0.25);
@@ -630,11 +615,11 @@
     align-items: center;
     gap: 12px;
     background: var(--forest);
-    color: white;
+    color: var(--cream);
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     padding: 18px 40px;
     border-radius: 2px;
@@ -665,7 +650,7 @@
     margin-top: 16px;
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--sage);
     text-decoration: none;
@@ -688,7 +673,7 @@
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
   }
   footer .email {
     font-size: 12px;
@@ -754,7 +739,7 @@
   .lightbox img {
     max-width: min(92vw, 1400px); max-height: 82vh;
     object-fit: contain; display: block;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 60px rgba(28,43,30,0.4);
     cursor: default;
   }
   .lightbox figcaption { color: var(--sand); font-size: 0.85rem; text-align: center; max-width: 640px; line-height: 1.5; }
@@ -1007,7 +992,7 @@
   <div class="process-inner">
     <div class="section-header">
       <span class="section-label">How it works</span>
-      <h2 class="section-title" style="color:white;">Simple from first email to final file</h2>
+      <h2 class="section-title" style="color:var(--cream);">Simple from first email to final file</h2>
     </div>
     <div class="process-steps">
       <div class="step">
@@ -1072,7 +1057,7 @@
     <a href="https://calendly.com/sharlena/personal-meeting" class="cta-btn" target="_blank" rel="noopener">
       <span>Book a Free Call</span>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#FAF6F1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
     <p class="cta-note">No commitment. No sales pitch. Just a conversation.</p>
