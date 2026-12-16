@@ -13,6 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hotel Content by Sharlena Luyen</title>
+<link rel="preload" as="image" href="assets/img/hotel/arrival-bed-suitcase.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +29,12 @@
     --rose-lt: #E8C4B1;
     --muted:   #6B7B6D;
     --ink:     #2A2A2A;
+    --forest-2:color-mix(in srgb, var(--forest) 95%, var(--cream));
   }
+  /* Runt rule: no single word alone on a last line */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, blockquote, figcaption { text-wrap: pretty; }
+
 
   html { scroll-behavior: smooth; }
 
@@ -68,10 +74,11 @@
     transition: color 0.4s;
   }
   .byline.scrolled .byline-name { color: var(--forest); }
+  .byline-actions { display: flex; gap: 10px; }
   .byline-cta {
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--cream);
     text-decoration: none;
@@ -81,7 +88,7 @@
     align-items: center;
     justify-content: center;
     line-height: 1.2;
-    border: 1px solid rgba(255,255,255,0.5);
+    border: 1px solid rgba(250,246,241,0.5);
     border-radius: 2px;
     transition: all 0.3s;
   }
@@ -99,7 +106,7 @@
   .byline-cta:hover {
     background: var(--rose);
     border-color: var(--rose);
-    color: white !important;
+    color: var(--cream) !important;
   }
 
   /* ── HERO ── */
@@ -119,7 +126,7 @@
       linear-gradient(to bottom, rgba(28,43,30,0.55) 0%, transparent 22%),
       linear-gradient(to top, rgba(28,43,30,0.82) 0%, rgba(28,43,30,0.3) 50%, rgba(28,43,30,0.1) 100%),
       url('assets/img/hotel/arrival-bed-suitcase.jpg') center / cover no-repeat,
-      linear-gradient(135deg, #b8a99a 0%, #c4b49e 25%, #d4c4ae 50%, #c8b89c 75%, #b4a48e 100%);
+      var(--sand);
     background-size: cover;
     background-position: center;
   }
@@ -142,7 +149,7 @@
     font-size: clamp(42px, 6vw, 88px);
     font-weight: 400;
     line-height: 1.06;
-    color: white;
+    color: var(--cream);
     margin-bottom: 28px;
     letter-spacing: -0.01em;
   }
@@ -154,7 +161,7 @@
     font-size: 16px;
     font-weight: 300;
     line-height: 1.7;
-    color: rgba(255,255,255,0.78);
+    color: rgba(250,246,241,0.78);
     max-width: 520px;
     margin-bottom: 40px;
   }
@@ -162,7 +169,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
     font-size: 10px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -170,7 +177,7 @@
   .hero-scroll-line {
     width: 40px;
     height: 1px;
-    background: rgba(255,255,255,0.3);
+    background: rgba(250,246,241,0.3);
     animation: scrollpulse 2s ease-in-out infinite;
   }
   @keyframes scrollpulse {
@@ -322,15 +329,15 @@
     font-family: 'Playfair Display', serif;
     font-size: clamp(13px, 1.5vw, 17px);
     font-style: italic;
-    color: white;
+    color: var(--cream);
     line-height: 1.4;
   }
   .overlay-type {
     margin-top: 10px;
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
   }
 
   /* ── MORE WORK (spec grid) ── */
@@ -344,15 +351,7 @@
   .grid-spec .grid-item:nth-child(6)  { grid-column: 1/6;  grid-row: 4 / span 2; }
   .grid-spec .grid-item:nth-child(7)  { grid-column: 6/13; grid-row: 4 / span 2; }
 
-  /* Simulated photo content */
   .grid-spec .grid-item:nth-child(3) .photo img { object-position: center 20%; }
-  .grid-spec .grid-item:nth-child(1)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 60% 40%, rgba(255,240,220,0.3) 0%, transparent 60%), radial-gradient(ellipse at 20% 70%, rgba(100,80,60,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(2)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 40% 30%, rgba(220,240,220,0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(60,80,60,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(3)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 50%, rgba(255,245,230,0.4) 0%, transparent 60%); }
-  .grid-spec .grid-item:nth-child(4)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 30% 60%, rgba(255,240,210,0.35) 0%, transparent 55%); }
-  .grid-spec .grid-item:nth-child(5)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 60% 40%, rgba(200,220,200,0.3) 0%, transparent 50%); }
-  .grid-spec .grid-item:nth-child(6)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 40% 50%, rgba(255,240,220,0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(220,200,180,0.2) 0%, transparent 40%); }
-  .grid-spec .grid-item:nth-child(7)  .photo::after { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 40%, rgba(220,240,220,0.25) 0%, transparent 55%); }
 
   /* ── CASE STUDY DOWNLOADS ── */
   .casestudy-docs {
@@ -371,10 +370,10 @@
     background: var(--forest);
     border-radius: 3px;
     text-decoration: none;
-    color: white;
+    color: var(--cream);
     transition: background 0.3s, transform 0.3s;
   }
-  .doc-card:hover { background: #26392a; transform: translateY(-3px); }
+  .doc-card:hover { background: var(--forest-2); transform: translateY(-3px); }
   .doc-tag {
     font-size: 10px;
     font-weight: 600;
@@ -393,12 +392,12 @@
   .doc-body {
     font-size: 14px;
     line-height: 1.7;
-    color: rgba(255,255,255,0.6);
+    color: rgba(250,246,241,0.6);
   }
   .doc-link {
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--rose-lt);
   }
@@ -437,7 +436,7 @@
   .deliverable-title {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--forest);
     margin-bottom: 12px;
@@ -458,8 +457,8 @@
     margin: 0 auto;
   }
   .process-section .section-label { color: var(--sage); }
-  .process-section .section-title { color: white; }
-  .process-section .section-header { border-color: rgba(255,255,255,0.1); }
+  .process-section .section-title { color: var(--cream); }
+  .process-section .section-header { border-color: rgba(250,246,241,0.1); }
   .process-steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -474,7 +473,7 @@
     position: absolute;
     right: -28px;
     top: 0;
-    color: rgba(255,255,255,0.15);
+    color: rgba(250,246,241,0.15);
     font-size: 20px;
   }
   .step:last-child::after { display: none; }
@@ -482,14 +481,14 @@
     font-family: 'Playfair Display', serif;
     font-size: 52px;
     font-weight: 400;
-    color: rgba(255,255,255,0.08);
+    color: rgba(250,246,241,0.08);
     line-height: 1;
     margin-bottom: 16px;
   }
   .step-title {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--rose-lt);
     margin-bottom: 12px;
@@ -497,7 +496,7 @@
   .step-body {
     font-size: 14px;
     line-height: 1.75;
-    color: rgba(255,255,255,0.55);
+    color: rgba(250,246,241,0.55);
   }
 
   /* ── ABOUT ── */
@@ -516,19 +515,11 @@
   .about-portrait {
     aspect-ratio: 4/5;
     border-radius: 3px;
-    background: linear-gradient(160deg, #c0b0a0 0%, #a89888 50%, #908070 100%);
+    background: var(--sand);
     background-size: cover;
     background-position: center top;
     position: relative;
     overflow: hidden;
-  }
-  .about-portrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 50% 30%, rgba(255,240,220,0.3) 0%, transparent 50%),
-      radial-gradient(ellipse at 30% 80%, rgba(80,60,50,0.2) 0%, transparent 40%);
   }
   .about-portrait-label {
     position: absolute;
@@ -539,7 +530,7 @@
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
+    color: rgba(250,246,241,0.6);
     text-align: center;
   }
   .about-text .section-header { margin-bottom: 32px; }
@@ -569,7 +560,7 @@
   .about-tag {
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--forest);
     border: 1px solid rgba(28,43,30,0.25);
@@ -630,11 +621,11 @@
     align-items: center;
     gap: 12px;
     background: var(--forest);
-    color: white;
+    color: var(--cream);
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     padding: 18px 40px;
     border-radius: 2px;
@@ -665,7 +656,7 @@
     margin-top: 16px;
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--sage);
     text-decoration: none;
@@ -688,7 +679,7 @@
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
+    color: rgba(250,246,241,0.5);
   }
   footer .email {
     font-size: 12px;
@@ -734,6 +725,21 @@
     .section-wrap { padding: 0 24px; }
   }
 
+  /* Phones: keep every top-bar button on screen */
+  @media (max-width: 560px) {
+    .byline, .byline.scrolled { padding: 12px 16px; gap: 12px; }
+    .byline-actions { gap: 6px; }
+    .byline-cta { font-size: 10px; padding: 9px 10px; min-height: 40px; text-align: center; white-space: nowrap; }
+    .byline-cta-sub { display: none; }
+  }
+  @media (max-width: 359px) {
+    .byline-cta { white-space: normal; }
+  }
+  @media (max-width: 480px) {
+    .byline:has(.byline-cta:nth-child(3)) .byline-name { display: none; }
+    .byline:has(.byline-cta:nth-child(3)) { justify-content: center; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
@@ -754,7 +760,7 @@
   .lightbox img {
     max-width: min(92vw, 1400px); max-height: 82vh;
     object-fit: contain; display: block;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    box-shadow: 0 20px 60px rgba(28,43,30,0.4);
     cursor: default;
   }
   .lightbox figcaption { color: var(--sand); font-size: 0.85rem; text-align: center; max-width: 640px; line-height: 1.5; }
@@ -774,7 +780,7 @@
 <!-- NAV -->
 <nav class="byline" id="byline">
   <a href="/hotel" class="byline-name">Sharlena Luyen</a>
-  <div style="display:flex;gap:10px;">
+  <div class="byline-actions">
     <a href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="byline-cta">Case Study<span class="byline-cta-sub">download</span></a>
     <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener" class="byline-cta">Portfolio<span class="byline-cta-sub">download</span></a>
     <a href="https://calendly.com/sharlena/personal-meeting" class="byline-cta">Book a Call</a>
@@ -785,9 +791,9 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <p class="hero-eyebrow">Hospitality Content · Photography & Video</p>
-    <h1 class="hero-headline">The story<br>your property<br><em>hasn't told yet.</em></h1>
-    <p class="hero-sub">Professional photo and video content for boutique hotels and hospitality brands, in exchange for a complimentary stay.</p>
+    <p class="hero-eyebrow">Hospitality Content · Photography &&nbsp;Video</p>
+    <h1 class="hero-headline">The story<br>your property<br><em>hasn't told&nbsp;yet.</em></h1>
+    <p class="hero-sub">Professional photo and video content for boutique hotels and hospitality brands, in exchange for a complimentary&nbsp;stay.</p>
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
       See the SunStar Alaska case study
@@ -799,12 +805,12 @@
 <section class="intro">
   <div>
     <p class="intro-label">The approach</p>
-    <h2 class="intro-headline">Content that sells the <em>feeling</em> of being there.</h2>
+    <h2 class="intro-headline">Content that sells the <em>feeling</em> of being&nbsp;there.</h2>
   </div>
   <div class="intro-body">
-    <p>Most hospitality photography fills rooms. Mine makes people book them. The difference is attention to what I call <strong>evidence of life</strong> — the details that tell a story before a guest even arrives. The light on the linen. The cup at the window. The texture of a place.</p>
-    <p>My background is in portrait photography, which means I'm trained to find the unrehearsed moment: the image that doesn't look like it was staged, because it wasn't. I bring that instinct to interiors, architecture, and the atmosphere that defines a property.</p>
-    <p>The result is content that performs: on your website, your OTA listings, your social channels, and in the memory of anyone who sees it.</p>
+    <p>Most hospitality photography fills rooms. Mine makes people book them. The difference is attention to what I call <strong>evidence of life</strong> — the details that tell a story before a guest even arrives. The light on the linen. The cup at the window. The texture of a&nbsp;place.</p>
+    <p>My background is in portrait photography, which means I'm trained to find the unrehearsed moment: the image that doesn't look like it was staged, because it wasn't. I bring that instinct to interiors, architecture, and the atmosphere that defines a&nbsp;property.</p>
+    <p>The result is content that performs: on your website, your OTA listings, your social channels, and in the memory of anyone who sees&nbsp;it.</p>
   </div>
 </section>
 
@@ -813,16 +819,16 @@
   <div class="portfolio-intro section-wrap">
     <div class="section-header">
       <span class="section-label">Case study</span>
-      <h2 class="section-title">SunStar Alaska · Hotel Content · Autumn 2026 (most recent)</h2>
+      <h2 class="section-title">SunStar Alaska · Hotel Content · Autumn 2026 (most&nbsp;recent)</h2>
     </div>
-    <p class="portfolio-note">A real stay, shot as a guest. Hover each image to see how I'd caption it for the brand.</p>
+    <p class="portfolio-note">A real stay, shot as a guest. Hover each image to see how I'd caption it for the&nbsp;brand.</p>
   </div>
   <div class="grid">
     <div class="grid-item g-arrival">
       <div class="photo"><img src="assets/img/hotel/arrival-bed-suitcase.jpg" alt="Rumpled white bedding on a dark sleigh bed with a gold suitcase and knit cardigan beside it" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Arrival · The Room</span>
-        <p class="overlay-caption">"The suitcase is still standing. The bed has already been tested."</p>
+        <p class="overlay-caption">"The suitcase is still standing. The bed has already been&nbsp;tested."</p>
         <span class="overlay-type">Hero image · Web &amp; OTA</span>
       </div>
     </div>
@@ -830,7 +836,7 @@
       <div class="photo"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed, nightstand, and leather armchair seen through a doorway" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Rooms · Evening Light</span>
-        <p class="overlay-caption">"Lamps on, curtains half drawn. This is the room at 6pm."</p>
+        <p class="overlay-caption">"Lamps on, curtains half drawn. This is the room at&nbsp;6pm."</p>
         <span class="overlay-type">Vertical · Reels &amp; Stories</span>
       </div>
     </div>
@@ -838,7 +844,7 @@
       <div class="photo"><img src="assets/img/hotel/artsy-view-hotel-room.jpg" alt="A bed lit by a floor lamp, with the coffee and snack station reflected in a mirror" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Rooms · Through the Door</span>
-        <p class="overlay-caption">"Coffee, water, and snacks within reach. The small things people mention in reviews."</p>
+        <p class="overlay-caption">"Coffee, water, and snacks within reach. The small things people mention in&nbsp;reviews."</p>
         <span class="overlay-type">Amenity feature · OTA</span>
       </div>
     </div>
@@ -846,7 +852,7 @@
       <div class="photo"><img src="assets/img/hotel/bed-spread.jpg" alt="A breakfast tray with toast, juice, and a SunStar mug on a grey duvet, with Anchorage maps beside it" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Breakfast · In Bed</span>
-        <p class="overlay-caption">"Breakfast on the bed, tomorrow's plan spread out beside it."</p>
+        <p class="overlay-caption">"Breakfast on the bed, tomorrow's plan spread out beside&nbsp;it."</p>
         <span class="overlay-type">Lifestyle · Social</span>
       </div>
     </div>
@@ -854,7 +860,7 @@
       <div class="photo"><img src="assets/img/hotel/breakfast.jpg" alt="An overhead view of a breakfast table of waffles, fruit, hash, and juice with a tattooed arm reaching for toast" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Breakfast · The Table</span>
-        <p class="overlay-caption">"Cooked to order. Someone is already reaching for the toast."</p>
+        <p class="overlay-caption">"Cooked to order. Someone is already reaching for the&nbsp;toast."</p>
         <span class="overlay-type">Overhead · Website &amp; Instagram</span>
       </div>
     </div>
@@ -862,7 +868,7 @@
       <div class="photo"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board, framed Alaska photos, and a Bear Feet Welcome sign above an entry shelf" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Arrival · The Entry</span>
-        <p class="overlay-caption">"Bear feet welcome. Please remove your shoes."</p>
+        <p class="overlay-caption">"Bear feet welcome. Please remove your&nbsp;shoes."</p>
         <span class="overlay-type">Brand texture · Stories &amp; print</span>
       </div>
     </div>
@@ -870,7 +876,7 @@
       <div class="photo"><img src="assets/img/hotel/map-exploring.jpg" alt="A guest kneeling on the floor pointing at an Alaska map surrounded by Anchorage guides" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Outside the Door · Planning</span>
-        <p class="overlay-caption">"Every trip starts on the floor with a map and a finger on the place you've always wanted to go."</p>
+        <p class="overlay-caption">"Every trip starts on the floor with a map and a finger on the place you've always wanted to&nbsp;go."</p>
         <span class="overlay-type">Destination content · Blog &amp; social</span>
       </div>
     </div>
@@ -901,16 +907,16 @@
   <div class="portfolio-intro section-wrap">
     <div class="section-header">
       <span class="section-label">More work</span>
-      <h2 class="section-title">Spec work: the kind of content I'd create for your property</h2>
+      <h2 class="section-title">Spec work: the kind of content I'd create for your&nbsp;property</h2>
     </div>
-    <p class="portfolio-note">Hover each image to see how I'd caption it for your brand.</p>
+    <p class="portfolio-note">Hover each image to see how I'd caption it for your&nbsp;brand.</p>
   </div>
   <div class="grid grid-spec">
     <div class="grid-item">
       <div class="photo"><img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony with camp chairs looking out over misty rice terraces" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Interior · Natural Light</span>
-        <p class="overlay-caption">"The afternoon finds its way in here every day at the same time. The guests never mind."</p>
+        <p class="overlay-caption">"The afternoon finds its way in here every day at the same time. The guests never&nbsp;mind."</p>
         <span class="overlay-type">Hero image · Web & OTA</span>
       </div>
     </div>
@@ -918,7 +924,7 @@
       <div class="photo"><img src="assets/img/hotel/exterior-golden-hour.jpg" alt="Gothic spires silhouetted against a cloudy sky above a canal and stone bridge" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Exterior · Golden Hour</span>
-        <p class="overlay-caption">"Some places look better at dusk. This is one of them."</p>
+        <p class="overlay-caption">"Some places look better at dusk. This is one of&nbsp;them."</p>
         <span class="overlay-type">Social · Instagram / Reels cover</span>
       </div>
     </div>
@@ -926,7 +932,7 @@
       <div class="photo"><img src="assets/img/hotel/detail-still-life.jpg" alt="A hand holding an iced taro drink with a CH-YEAH! sticker on the cup" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Detail · Still Life</span>
-        <p class="overlay-caption">"The kind of cup you take a photo of before you pick it up."</p>
+        <p class="overlay-caption">"The kind of cup you take a photo of before you pick it&nbsp;up."</p>
         <span class="overlay-type">Brand texture · Stories & ads</span>
       </div>
     </div>
@@ -934,7 +940,7 @@
       <div class="photo"><img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock beside a puzzle book and banana, with a garden, a cat, and mountains beyond" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Amenity · Natural Context</span>
-        <p class="overlay-caption">"Just picked a banana off of a tree to sit by the gardens on the property, accompanied by volcanoes and a stray cat."</p>
+        <p class="overlay-caption">"Just picked a banana off of a tree to sit by the gardens on the property, accompanied by volcanoes and a stray&nbsp;cat."</p>
         <span class="overlay-type">Feature shot · OTA & homepage</span>
       </div>
     </div>
@@ -942,7 +948,7 @@
       <div class="photo"><img src="assets/img/hotel/architecture-facade.jpg" alt="A row of ornate guild-house facades on a sunny square" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Architecture · Facade</span>
-        <p class="overlay-caption">"First impressions. Make them count."</p>
+        <p class="overlay-caption">"First impressions. Make them&nbsp;count."</p>
         <span class="overlay-type">Hero · Google listing & press</span>
       </div>
     </div>
@@ -950,7 +956,7 @@
       <div class="photo"><img src="assets/img/hotel/interior-atmosphere.jpg" alt="A woman reading a menu at a candlelit table in a glass-walled restaurant" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Interior · Atmosphere</span>
-        <p class="overlay-caption">"You don't have to be a guest to feel at home in the lobby."</p>
+        <p class="overlay-caption">"You don't have to be a guest to feel at home in the&nbsp;lobby."</p>
         <span class="overlay-type">Lifestyle · Brand content</span>
       </div>
     </div>
@@ -958,7 +964,7 @@
       <div class="photo"><img src="assets/img/hotel/surroundings-destination.jpg" alt="A passenger reflected in a bus window over green countryside at sunset" loading="lazy"></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Surroundings · Destination</span>
-        <p class="overlay-caption">"The neighborhood is part of the stay. This is why people choose location."</p>
+        <p class="overlay-caption">"The neighborhood is part of the stay. This is why people choose&nbsp;location."</p>
         <span class="overlay-type">Destination content · Blog & social</span>
       </div>
     </div>
@@ -970,7 +976,7 @@
   <div class="section-wrap">
     <div class="section-header">
       <span class="section-label">What you receive</span>
-      <h2 class="section-title">A complete content package, ready to use</h2>
+      <h2 class="section-title">A complete content package, ready to&nbsp;use</h2>
     </div>
   </div>
   <div class="deliverables-grid">
@@ -1007,7 +1013,7 @@
   <div class="process-inner">
     <div class="section-header">
       <span class="section-label">How it works</span>
-      <h2 class="section-title" style="color:white;">Simple from first email to final file</h2>
+      <h2 class="section-title" style="color:var(--cream);">Simple from first email to final&nbsp;file</h2>
     </div>
     <div class="process-steps">
       <div class="step">
@@ -1046,11 +1052,11 @@
       <div class="section-header">
         <span class="section-label">About</span>
       </div>
-      <h2 class="about-headline">I photograph <em>what it feels like</em> to be somewhere.</h2>
+      <h2 class="about-headline">I photograph <em>what it feels like</em> to be&nbsp;somewhere.</h2>
       <div class="about-body">
-        <p>My training is in portrait photography, which means my eye is trained to find the moment, not manufacture it. I've spent years learning how to make a subject look the way they actually feel at their best. I apply that same instinct to spaces.</p>
-        <p>I shoot with <strong>DSLR and mobile</strong> to give you both high-resolution hero images and native-feeling social content. I edit in Darkroom and deliver consistent, warm, natural-light images that make people feel something.</p>
-        <p>The partnership model is simple: I experience your property as a guest, document it as a photographer, and deliver a library of content that would cost thousands to commission commercially. You get the content. I get the experience.</p>
+        <p>My training is in portrait photography, which means my eye is trained to find the moment, not manufacture it. I've spent years learning how to make a subject look the way they actually feel at their best. I apply that same instinct to&nbsp;spaces.</p>
+        <p>I shoot with <strong>DSLR and mobile</strong> to give you both high-resolution hero images and native-feeling social content. I edit in Darkroom and deliver consistent, warm, natural-light images that make people feel&nbsp;something.</p>
+        <p>The partnership model is simple: I experience your property as a guest, document it as a photographer, and deliver a library of content that would cost thousands to commission commercially. You get the content. I get the&nbsp;experience.</p>
       </div>
       <div class="about-tags">
         <span class="about-tag">DSLR Photography</span>
@@ -1067,15 +1073,15 @@
 <section class="cta-section" id="book">
   <div class="cta-inner">
     <p class="cta-eyebrow">Let's talk</p>
-    <h2 class="cta-headline">Ready to see what<br>your property <em>could look like?</em></h2>
-    <p class="cta-sub">Book a free 20-minute call. We'll talk through your property, your content needs, and whether this kind of partnership makes sense for you.</p>
+    <h2 class="cta-headline">Ready to see what<br>your property <em>could look&nbsp;like?</em></h2>
+    <p class="cta-sub">Book a free 20-minute call. We'll talk through your property, your content needs, and whether this kind of partnership makes sense for&nbsp;you.</p>
     <a href="https://calendly.com/sharlena/personal-meeting" class="cta-btn" target="_blank" rel="noopener">
       <span>Book a Free Call</span>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#FAF6F1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-    <p class="cta-note">No commitment. No sales pitch. Just a conversation.</p>
+    <p class="cta-note">No commitment. No sales pitch. Just a&nbsp;conversation.</p>
     <a href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">SunStar Alaska case study ↓</a>
     &nbsp;&nbsp;
     <a href="assets/Sharlena_Luyen_Example_Brand_Guidelines.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">Brand guidelines ↓</a>
@@ -1192,5 +1198,6 @@
     a.textContent = addr;
   });
 </script>
+<script src="assets/js/runt.js" defer></script>
 </body>
 </html>
