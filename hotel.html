@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hotel Content by Sharlena Luyen</title>
-<link rel="preload" as="image" href="assets/img/hotel/arrival-bed-suitcase.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hotel/arrival-bed-suitcase.avif" type="image/avif" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +31,10 @@
     --ink:     #2A2A2A;
     --forest-2:color-mix(in srgb, var(--forest) 95%, var(--cream));
   }
+  /* Responsive images: <picture> wrappers don't affect layout; width/height attrs only set the aspect ratio */
+  picture { display: contents; }
+  img { height: auto; }
+
   /* Runt rule: no single word alone on a last line */
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, blockquote, figcaption { text-wrap: pretty; }
@@ -58,8 +62,7 @@
     transition: background 0.4s, padding 0.3s;
   }
   .byline.scrolled {
-    background: rgba(250,246,241,0.95);
-    backdrop-filter: blur(8px);
+    background: var(--cream);
     padding: 14px 48px;
     border-bottom: 1px solid rgba(28,43,30,0.08);
   }
@@ -126,6 +129,11 @@
       linear-gradient(to bottom, rgba(28,43,30,0.55) 0%, transparent 22%),
       linear-gradient(to top, rgba(28,43,30,0.82) 0%, rgba(28,43,30,0.3) 50%, rgba(28,43,30,0.1) 100%),
       url('assets/img/hotel/arrival-bed-suitcase.jpg') center / cover no-repeat,
+      var(--sand);
+    background:
+      linear-gradient(to bottom, rgba(28,43,30,0.55) 0%, transparent 22%),
+      linear-gradient(to top, rgba(28,43,30,0.82) 0%, rgba(28,43,30,0.3) 50%, rgba(28,43,30,0.1) 100%),
+      image-set(url('assets/img/hotel/arrival-bed-suitcase.avif') type('image/avif'), url('assets/img/hotel/arrival-bed-suitcase.jpg') type('image/jpeg')) center / cover no-repeat,
       var(--sand);
     background-size: cover;
     background-position: center;
@@ -825,7 +833,7 @@
   </div>
   <div class="grid">
     <div class="grid-item g-arrival">
-      <div class="photo"><img src="assets/img/hotel/arrival-bed-suitcase.jpg" alt="Rumpled white bedding on a dark sleigh bed with a gold suitcase and knit cardigan beside it" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/arrival-bed-suitcase-640.avif 640w, assets/img/hotel/arrival-bed-suitcase-1024.avif 1024w, assets/img/hotel/arrival-bed-suitcase.avif 1600w" sizes="(max-width: 800px) 88vw, 695px"><img src="assets/img/hotel/arrival-bed-suitcase.jpg" alt="Rumpled white bedding on a dark sleigh bed with a gold suitcase and knit cardigan beside it" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/arrival-bed-suitcase-640.jpg 640w, assets/img/hotel/arrival-bed-suitcase-1024.jpg 1024w, assets/img/hotel/arrival-bed-suitcase.jpg 1600w" sizes="(max-width: 800px) 88vw, 695px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Arrival · The Room</span>
         <p class="overlay-caption">"The suitcase is still standing. The bed has already been&nbsp;tested."</p>
@@ -833,7 +841,7 @@
       </div>
     </div>
     <div class="grid-item g-room">
-      <div class="photo"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed, nightstand, and leather armchair seen through a doorway" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/moody-hotel-room-640.avif 640w, assets/img/hotel/moody-hotel-room.avif 1066w" sizes="(max-width: 800px) 43vw, 493px"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed, nightstand, and leather armchair seen through a doorway" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/moody-hotel-room-640.jpg 640w, assets/img/hotel/moody-hotel-room.jpg 1066w" sizes="(max-width: 800px) 43vw, 493px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Rooms · Evening Light</span>
         <p class="overlay-caption">"Lamps on, curtains half drawn. This is the room at&nbsp;6pm."</p>
@@ -841,7 +849,7 @@
       </div>
     </div>
     <div class="grid-item g-view">
-      <div class="photo"><img src="assets/img/hotel/artsy-view-hotel-room.jpg" alt="A bed lit by a floor lamp, with the coffee and snack station reflected in a mirror" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/artsy-view-hotel-room-640.avif 640w, assets/img/hotel/artsy-view-hotel-room-1024.avif 1024w, assets/img/hotel/artsy-view-hotel-room.avif 1600w" sizes="(max-width: 800px) 43vw, 392px"><img src="assets/img/hotel/artsy-view-hotel-room.jpg" alt="A bed lit by a floor lamp, with the coffee and snack station reflected in a mirror" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/artsy-view-hotel-room-640.jpg 640w, assets/img/hotel/artsy-view-hotel-room-1024.jpg 1024w, assets/img/hotel/artsy-view-hotel-room.jpg 1600w" sizes="(max-width: 800px) 43vw, 392px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Rooms · Through the Door</span>
         <p class="overlay-caption">"Coffee, water, and snacks within reach. The small things people mention in&nbsp;reviews."</p>
@@ -849,7 +857,7 @@
       </div>
     </div>
     <div class="grid-item g-tray">
-      <div class="photo"><img src="assets/img/hotel/bed-spread.jpg" alt="A breakfast tray with toast, juice, and a SunStar mug on a grey duvet, with Anchorage maps beside it" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/bed-spread-640.avif 640w, assets/img/hotel/bed-spread-1024.avif 1024w, assets/img/hotel/bed-spread.avif 1600w" sizes="(max-width: 800px) 43vw, 291px"><img src="assets/img/hotel/bed-spread.jpg" alt="A breakfast tray with toast, juice, and a SunStar mug on a grey duvet, with Anchorage maps beside it" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/bed-spread-640.jpg 640w, assets/img/hotel/bed-spread-1024.jpg 1024w, assets/img/hotel/bed-spread.jpg 1600w" sizes="(max-width: 800px) 43vw, 291px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Breakfast · In Bed</span>
         <p class="overlay-caption">"Breakfast on the bed, tomorrow's plan spread out beside&nbsp;it."</p>
@@ -857,7 +865,7 @@
       </div>
     </div>
     <div class="grid-item g-spread">
-      <div class="photo"><img src="assets/img/hotel/breakfast.jpg" alt="An overhead view of a breakfast table of waffles, fruit, hash, and juice with a tattooed arm reaching for toast" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/breakfast-640.avif 640w, assets/img/hotel/breakfast-1024.avif 1024w, assets/img/hotel/breakfast.avif 1600w" sizes="(max-width: 800px) 88vw, 695px"><img src="assets/img/hotel/breakfast.jpg" alt="An overhead view of a breakfast table of waffles, fruit, hash, and juice with a tattooed arm reaching for toast" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/breakfast-640.jpg 640w, assets/img/hotel/breakfast-1024.jpg 1024w, assets/img/hotel/breakfast.jpg 1600w" sizes="(max-width: 800px) 88vw, 695px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Breakfast · The Table</span>
         <p class="overlay-caption">"Cooked to order. Someone is already reaching for the&nbsp;toast."</p>
@@ -865,7 +873,7 @@
       </div>
     </div>
     <div class="grid-item g-welcome">
-      <div class="photo"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board, framed Alaska photos, and a Bear Feet Welcome sign above an entry shelf" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/welcome-letter-board-640.avif 640w, assets/img/hotel/welcome-letter-board-1024.avif 1024w, assets/img/hotel/welcome-letter-board.avif 1600w" sizes="(max-width: 800px) 88vw, 493px"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board, framed Alaska photos, and a Bear Feet Welcome sign above an entry shelf" loading="lazy" width="1600" height="1134" srcset="assets/img/hotel/welcome-letter-board-640.jpg 640w, assets/img/hotel/welcome-letter-board-1024.jpg 1024w, assets/img/hotel/welcome-letter-board.jpg 1600w" sizes="(max-width: 800px) 88vw, 493px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Arrival · The Entry</span>
         <p class="overlay-caption">"Bear feet welcome. Please remove your&nbsp;shoes."</p>
@@ -873,7 +881,7 @@
       </div>
     </div>
     <div class="grid-item g-map">
-      <div class="photo"><img src="assets/img/hotel/map-exploring.jpg" alt="A guest kneeling on the floor pointing at an Alaska map surrounded by Anchorage guides" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/map-exploring-640.avif 640w, assets/img/hotel/map-exploring-1024.avif 1024w, assets/img/hotel/map-exploring.avif 1600w" sizes="(max-width: 800px) 88vw, 1200px"><img src="assets/img/hotel/map-exploring.jpg" alt="A guest kneeling on the floor pointing at an Alaska map surrounded by Anchorage guides" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/map-exploring-640.jpg 640w, assets/img/hotel/map-exploring-1024.jpg 1024w, assets/img/hotel/map-exploring.jpg 1600w" sizes="(max-width: 800px) 88vw, 1200px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Outside the Door · Planning</span>
         <p class="overlay-caption">"Every trip starts on the floor with a map and a finger on the place you've always wanted to&nbsp;go."</p>
@@ -913,7 +921,7 @@
   </div>
   <div class="grid grid-spec">
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony with camp chairs looking out over misty rice terraces" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/interior-natural-light-640.avif 640w, assets/img/hotel/interior-natural-light.avif 968w" sizes="(max-width: 800px) 88vw, 695px"><img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony with camp chairs looking out over misty rice terraces" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/interior-natural-light-640.jpg 640w, assets/img/hotel/interior-natural-light.jpg 968w" sizes="(max-width: 800px) 88vw, 695px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Interior · Natural Light</span>
         <p class="overlay-caption">"The afternoon finds its way in here every day at the same time. The guests never&nbsp;mind."</p>
@@ -921,7 +929,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/exterior-golden-hour.jpg" alt="Gothic spires silhouetted against a cloudy sky above a canal and stone bridge" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/exterior-golden-hour-640.avif 640w, assets/img/hotel/exterior-golden-hour.avif 968w" sizes="(max-width: 800px) 43vw, 493px"><img src="assets/img/hotel/exterior-golden-hour.jpg" alt="Gothic spires silhouetted against a cloudy sky above a canal and stone bridge" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/exterior-golden-hour-640.jpg 640w, assets/img/hotel/exterior-golden-hour.jpg 968w" sizes="(max-width: 800px) 43vw, 493px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Exterior · Golden Hour</span>
         <p class="overlay-caption">"Some places look better at dusk. This is one of&nbsp;them."</p>
@@ -929,7 +937,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/detail-still-life.jpg" alt="A hand holding an iced taro drink with a CH-YEAH! sticker on the cup" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/detail-still-life-640.avif 640w, assets/img/hotel/detail-still-life.avif 1038w" sizes="(max-width: 800px) 43vw, 392px"><img src="assets/img/hotel/detail-still-life.jpg" alt="A hand holding an iced taro drink with a CH-YEAH! sticker on the cup" loading="lazy" width="1038" height="1384" srcset="assets/img/hotel/detail-still-life-640.jpg 640w, assets/img/hotel/detail-still-life.jpg 1038w" sizes="(max-width: 800px) 43vw, 392px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Detail · Still Life</span>
         <p class="overlay-caption">"The kind of cup you take a photo of before you pick it&nbsp;up."</p>
@@ -937,7 +945,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock beside a puzzle book and banana, with a garden, a cat, and mountains beyond" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/amenity-natural-context-640.avif 640w, assets/img/hotel/amenity-natural-context-1024.avif 1024w, assets/img/hotel/amenity-natural-context.avif 1600w" sizes="(max-width: 800px) 88vw, 392px"><img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock beside a puzzle book and banana, with a garden, a cat, and mountains beyond" loading="lazy" width="1600" height="899" srcset="assets/img/hotel/amenity-natural-context-640.jpg 640w, assets/img/hotel/amenity-natural-context-1024.jpg 1024w, assets/img/hotel/amenity-natural-context.jpg 1600w" sizes="(max-width: 800px) 88vw, 392px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Amenity · Natural Context</span>
         <p class="overlay-caption">"Just picked a banana off of a tree to sit by the gardens on the property, accompanied by volcanoes and a stray&nbsp;cat."</p>
@@ -945,7 +953,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/architecture-facade.jpg" alt="A row of ornate guild-house facades on a sunny square" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/architecture-facade-640.avif 640w, assets/img/hotel/architecture-facade.avif 968w" sizes="(max-width: 800px) 43vw, 392px"><img src="assets/img/hotel/architecture-facade.jpg" alt="A row of ornate guild-house facades on a sunny square" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/architecture-facade-640.jpg 640w, assets/img/hotel/architecture-facade.jpg 968w" sizes="(max-width: 800px) 43vw, 392px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Architecture · Facade</span>
         <p class="overlay-caption">"First impressions. Make them&nbsp;count."</p>
@@ -953,7 +961,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/interior-atmosphere.jpg" alt="A woman reading a menu at a candlelit table in a glass-walled restaurant" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/interior-atmosphere-640.avif 640w, assets/img/hotel/interior-atmosphere.avif 968w" sizes="(max-width: 800px) 43vw, 493px"><img src="assets/img/hotel/interior-atmosphere.jpg" alt="A woman reading a menu at a candlelit table in a glass-walled restaurant" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/interior-atmosphere-640.jpg 640w, assets/img/hotel/interior-atmosphere.jpg 968w" sizes="(max-width: 800px) 43vw, 493px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Interior · Atmosphere</span>
         <p class="overlay-caption">"You don't have to be a guest to feel at home in the&nbsp;lobby."</p>
@@ -961,7 +969,7 @@
       </div>
     </div>
     <div class="grid-item">
-      <div class="photo"><img src="assets/img/hotel/surroundings-destination.jpg" alt="A passenger reflected in a bus window over green countryside at sunset" loading="lazy"></div>
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/surroundings-destination-640.avif 640w, assets/img/hotel/surroundings-destination.avif 968w" sizes="(max-width: 800px) 88vw, 695px"><img src="assets/img/hotel/surroundings-destination.jpg" alt="A passenger reflected in a bus window over green countryside at sunset" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/surroundings-destination-640.jpg 640w, assets/img/hotel/surroundings-destination.jpg 968w" sizes="(max-width: 800px) 88vw, 695px"></picture></div>
       <div class="grid-overlay">
         <span class="overlay-tag">Surroundings · Destination</span>
         <p class="overlay-caption">"The neighborhood is part of the stay. This is why people choose&nbsp;location."</p>
@@ -1044,7 +1052,7 @@
 <section class="about-section">
   <div class="about-inner">
     <div class="about-portrait-wrap">
-      <div class="about-portrait" style="background-image: url('assets/img/selfportrait.JPG')">
+      <div class="about-portrait" style="background-image: url('assets/img/selfportrait.JPG'); background-image: image-set(url('assets/img/selfportrait.avif') type('image/avif'), url('assets/img/selfportrait.JPG') type('image/jpeg'))">
         <div class="about-portrait-label">Sharlena Luyen · Photographer</div>
       </div>
     </div>
@@ -1144,7 +1152,8 @@
     const show = (i) => {
       index = (i + imgs.length) % imgs.length;
       const img = imgs[index];
-      lbImg.src = img.currentSrc || img.src;
+      const full = img.getAttribute('src');
+      lbImg.src = /\.avif$/.test(img.currentSrc || '') ? full.replace(/\.[^.]+$/, '.avif') : full;
       lbImg.alt = img.alt;
       const quote = img.closest('.shot, .grid-item')?.querySelector('.shot-caption, .overlay-caption');
       lbCap.textContent = quote ? quote.textContent : img.alt;
