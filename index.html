@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sharlena Luyen · Travel &amp; Hospitality Photo and Video</title>
 <meta name="description" content="Photo and short-form video for hotels, stays, tourism boards, and tour operators, shot as a guest in natural light.">
+<link rel="preload" as="image" href="assets/img/whale-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -161,9 +162,9 @@
   }
   .phone-arrow:hover { background: var(--rose); color: var(--cream); }
   .phone-prev { left: -20px; } .phone-next { right: -20px; }
-  .phone-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-  .phone-dots button { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: rgba(28,43,30,0.2); cursor: pointer; }
-  .phone-dots button.on { background: var(--forest); }
+  .phone-dots { display: flex; justify-content: center; gap: 0; margin-top: 8px; }
+  .phone-dots button { width: 7px; height: 7px; box-sizing: content-box; padding: 10px; background-clip: content-box; border-radius: 50%; border: none; background-color: rgba(28,43,30,0.2); cursor: pointer; }
+  .phone-dots button.on { background-color: var(--forest); }
   .phone-hint { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 12px; }
   .featured-text { flex: 1 1 380px; max-width: 500px; text-align: center; }
   .featured-text .eyebrow { color: var(--sage); }
@@ -344,6 +345,7 @@
     display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: center;
   }
   .svc-row:nth-child(even) .svc-media { order: 2; }
+  .svc-row > * { min-width: 0; } /* let grid columns shrink on phones */
   .svc-media { position: relative; }
   .svc-track {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
@@ -415,8 +417,8 @@
   footer .rule { margin: 16px auto 20px; background: var(--rose-lt); }
   .ft-mail { color: var(--sage); text-decoration: none; font-size: 13px; }
   .ft-mail:hover { color: var(--rose-lt); }
-  .ft-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 24px 0 28px; }
-  .ft-links a { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(250,246,241,0.7); }
+  .ft-links { display: flex; justify-content: center; gap: 0 28px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .ft-links a { display: inline-block; padding: 12px 0; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(250,246,241,0.7); }
   .ft-links a:hover { color: var(--rose-lt); }
   footer small { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
 
@@ -461,8 +463,9 @@
   }
   @media (max-width: 520px) {
     .client { flex-basis: 100%; }
+    .client a::after { white-space: normal; width: 100%; text-align: center; }
     .tabs { display: flex; width: 100%; }
-    .tab { flex: 1; padding: 14px 8px; letter-spacing: 0.16em; }
+    .tab { flex: 1; padding: 14px 8px; letter-spacing: 0.18em; }
     .nav-book { padding: 8px 12px; font-size: 9.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -492,7 +495,8 @@
 <!-- HERO: inset high-res horizontal video -->
 <div class="hero-wrap">
 <section class="hero" aria-label="Introduction">
-  <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/whale-poster.jpg" aria-hidden="true">
+    <source src="assets/vid/humpback_whale_jumping-mobile.mp4" type="video/mp4" media="(max-width: 800px)">
     <source src="assets/vid/humpback_whale_jumping.mp4" type="video/mp4">
   </video>
   <div class="hero-shade"></div>
@@ -787,7 +791,7 @@
     <div class="svc-row">
       <div class="svc-media">
         <div class="svc-track">
-          <div class="svc-slide"><video src="assets/vid/humpback_whale_jumping.mp4" muted loop playsinline preload="none" aria-label="A humpback whale breaching off Moorea, Tahiti"></video></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
           <!-- REEL PLACEHOLDERS: replace each with
                <div class="svc-slide"><video src="assets/vid/YOUR-FILE.mp4" muted loop playsinline preload="none" aria-label="Describe the reel"></video></div> -->
           <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
