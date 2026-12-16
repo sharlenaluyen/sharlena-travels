@@ -1,275 +1,1168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTY6Y7M6PK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NTY6Y7M6PK');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sharlena Travels — Content for Stays</title>
-<meta name="description" content="Sharlena Travels partners with hotels, short-term rentals, and tourism boards on content-for-stay trades: editorial photography and video in exchange for hosting.">
+<title>Sharlena Luyen · Travel &amp; Hospitality Photo and Video</title>
+<meta name="description" content="Photo and short-form video for hotels, stays, tourism boards, and tour operators, shot as a guest in natural light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
-    --forest: #2f3e2f;
-    --sage: #8a9b7e;
-    --rose: #c98a86;
-    --sand: #e8dcc8;
-    --cream: #faf6ee;
+    --sand:    #F5EFE6;
+    --cream:   #FAF6F1;
+    --forest:  #1C2B1E;
+    --forest-2:#24362A;
+    --sage:    #8FA98C;
+    --rose:    #C9937A;
+    --rose-lt: #E8C4B1;
+    --muted:   #6B7B6D;
+    --ink:     #2A2A2A;
+    --pad: clamp(24px, 5vw, 64px);
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--cream);
-    color: var(--forest);
-    line-height: 1.6;
-  }
-  h1, h2, h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: -0.01em;
-    margin: 0;
-  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: 'Inter', sans-serif; font-weight: 300; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+  img, video { display: block; max-width: 100%; }
   a { color: inherit; }
-  .wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
 
-  nav.top { padding: 1.25rem 0; }
-  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; }
-  .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700; }
-  .nav-cta {
-    display: inline-block;
-    padding: 0.55rem 1.25rem;
-    background: var(--forest);
-    color: var(--cream);
-    text-decoration: none;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  header.hero { padding: 3rem 0 4rem; text-align: center; }
+  /* shared type */
   .eyebrow {
-    display: inline-block;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--sage);
-    border-radius: 999px;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage);
   }
-  header.hero h1 {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    line-height: 1.1;
-    margin-bottom: 1.25rem;
+  .rule { width: 40px; height: 1px; background: var(--rose); margin: 20px 0 24px; }
+  .center { text-align: center; }
+  .center .rule { margin-left: auto; margin-right: auto; }
+  .display {
+    font-family: 'Playfair Display', serif; font-weight: 400; color: var(--forest);
+    letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance;
   }
-  header.hero h1 em { font-style: italic; color: var(--rose); }
-  header.hero p.lede {
-    font-size: 1.15rem;
-    color: #55614f;
-    max-width: 560px;
-    margin: 0 auto 2rem;
-  }
-  .cta-group { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-  .cta-primary {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: var(--forest);
-    color: var(--cream);
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    box-shadow: 0 8px 20px rgba(47, 62, 47, 0.2);
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .cta-primary:hover { opacity: 0.9; transform: translateY(-1px); }
-  .cta-secondary {
-    display: inline-block;
-    color: var(--forest);
-    text-decoration: underline;
-    font-size: 0.95rem;
-  }
-  .cta-sub { font-size: 0.85rem; color: #8a9680; }
+  .display em { font-style: italic; color: var(--rose); }
+  .h-xl { font-size: clamp(36px, 5vw, 68px); }
+  .h-lg { font-size: clamp(28px, 3.4vw, 46px); }
+  .body-copy { font-size: 15.5px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+  .body-copy p + p { margin-top: 18px; }
+  .body-copy strong { color: var(--ink); font-weight: 500; }
 
-  section { padding: 3rem 0; }
-  section.alt { background: var(--sand); }
-  .section-head { text-align: center; max-width: 560px; margin: 0 auto 2.5rem; }
-  .section-head h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 0.75rem; }
-  .section-head p { color: #55614f; }
-
-  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .pillar {
-    background: #fff;
-    border: 1px solid var(--sand);
-    border-radius: 14px;
-    padding: 1.75rem 1.5rem;
-    text-align: center;
+  .btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; text-decoration: none;
+    padding: 18px 34px; border: 1px solid var(--forest); color: var(--forest); background: transparent;
+    transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s; white-space: nowrap; cursor: pointer;
   }
-  .pillar h3 { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
-  .pillar p { font-size: 0.92rem; color: #55614f; margin: 0; }
+  .btn span { font-size: 15px; letter-spacing: 0; transition: transform 0.4s; }
+  .btn:hover { background: var(--forest); color: white; }
+  .btn:hover span { transform: translateX(5px); }
+  .btn-light { background: var(--cream); border-color: var(--cream); color: var(--forest); box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
+  .btn-light:hover { background: var(--rose); border-color: var(--rose); color: white; transform: translateY(-2px); }
+  .btn-rose { background: var(--rose); border-color: var(--rose); color: white; }
+  .btn-rose:hover { background: var(--forest); border-color: var(--forest); }
 
-  .case-list { display: grid; gap: 1rem; }
-  .case {
-    display: flex;
-    gap: 1.1rem;
-    background: #fff;
-    border: 1px solid var(--sand);
-    border-radius: 14px;
-    padding: 1.4rem 1.6rem;
-    align-items: flex-start;
+  /* ── NAV (cream bar above the inset hero) ── */
+  .nav {
+    position: sticky; top: 0; z-index: 100; background: rgba(250,246,241,0.96); backdrop-filter: blur(8px);
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 14px var(--pad); color: var(--forest); border-bottom: 1px solid transparent; transition: border-color 0.3s;
   }
-  .case .tag {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 0.85rem;
-    color: var(--rose);
-    flex-shrink: 0;
-    width: 5.5rem;
+  .nav.scrolled { border-color: rgba(28,43,30,0.08); }
+  .nav-name {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap; opacity: 0; transition: opacity 0.3s;
   }
-  .case h3 { font-size: 1.02rem; margin-bottom: 0.3rem; font-family: 'Inter', sans-serif; font-weight: 700; }
-  .case p { margin: 0; font-size: 0.92rem; color: #55614f; }
-
-  .portfolio-card {
-    background: var(--forest);
-    color: var(--cream);
-    border-radius: 20px;
-    padding: 2.5rem 2rem;
-    text-align: center;
+  .nav.scrolled .nav-name { opacity: 1; }
+  .nav-right { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
+  .nav ul { display: flex; gap: clamp(20px, 3vw, 44px); list-style: none; }
+  .nav ul a {
+    font-size: 15px; font-weight: 400; color: var(--ink); text-decoration: none;
+    padding-bottom: 4px; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s;
   }
-  .portfolio-card h2 { margin-bottom: 0.75rem; }
-  .portfolio-card p { color: var(--sand); margin-bottom: 1.5rem; max-width: 460px; margin-left: auto; margin-right: auto; }
-  .portfolio-card .cta-primary { background: var(--cream); color: var(--forest); }
-
-  .pitch-card {
-    background: #fff;
-    border: 1px solid var(--sand);
-    border-radius: 20px;
-    padding: 2.5rem 2rem;
-    text-align: center;
-    max-width: 520px;
-    margin: 0 auto;
+  .nav ul a:hover { border-color: var(--rose); color: var(--forest); }
+  .nav-book {
+    font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--forest); padding: 10px 18px; transition: 0.3s; white-space: nowrap;
   }
-  .pitch-card p { color: #55614f; margin-bottom: 1.75rem; }
+  .nav-book:hover { background: var(--forest); color: white; }
 
-  footer { padding: 2.5rem 0; text-align: center; font-size: 0.85rem; color: #8a9680; }
+  /* ── HERO (inset, high-res horizontal video) ── */
+  .hero-wrap { padding: 0 var(--pad); background: var(--cream); }
+  .hero {
+    position: relative; height: clamp(560px, 56vw, 960px); max-height: calc(100vh - 70px); min-height: 520px;
+    overflow: hidden; background: var(--forest); color: var(--cream);
+  }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(rgba(28,43,30,0.45), rgba(28,43,30,0) 28%, rgba(28,43,30,0) 52%, rgba(28,43,30,0.6));
+  }
+  .hero-logo { position: absolute; top: 0; left: 0; right: 0; text-align: center; padding: clamp(32px, 4.5vw, 56px) 16px 0; animation: rise 1.6s ease both; }
+  .hero-name {
+    font-family: 'Playfair Display', serif; font-weight: 400; color: white;
+    font-size: clamp(36px, 4.6vw, 64px); letter-spacing: -0.01em; line-height: 1.05;
+  }
+  .hero-logo .rule { background: var(--rose-lt); width: 34px; margin: 16px auto; }
+  .hero-tag { font-size: clamp(9px, 0.85vw, 11px); font-weight: 500; letter-spacing: 0.38em; padding-left: 0.38em; text-transform: uppercase; }
+  .hero-tag i { font-style: normal; color: var(--rose-lt); margin: 0 0.5em; }
+  .hero-main { position: absolute; left: 0; right: 0; bottom: clamp(110px, 15%, 160px); text-align: center; padding: 0 16px; animation: rise 1.6s 0.4s ease both; }
+  .hero-quote {
+    font-family: 'Playfair Display', serif; font-style: italic; color: white;
+    font-size: clamp(20px, 2.3vw, 32px); line-height: 1.3; margin: 0 auto 28px; max-width: 760px; text-wrap: balance;
+  }
+  .hero-scroll {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; text-decoration: none;
+    color: rgba(250,246,241,0.85); animation: rise 1.6s 0.9s ease both;
+  }
+  .hero-scroll small { font-size: 9.5px; letter-spacing: 0.38em; padding-left: 0.38em; font-weight: 500; }
+  .hero-line { width: 1px; height: 38px; margin-top: 12px; background: rgba(250,246,241,0.25); position: relative; overflow: hidden; }
+  .hero-line::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--rose-lt); animation: drip 2.2s ease-in-out infinite; }
+  .hero-chev {
+    width: 11px; height: 11px; margin-top: -2px;
+    border-right: 1px solid var(--rose-lt); border-bottom: 1px solid var(--rose-lt);
+    transform: rotate(45deg); animation: chev 2.2s ease-in-out infinite;
+  }
+  @keyframes chev {
+    0%, 100% { transform: translateY(-4px) rotate(45deg); opacity: 0.4; }
+    55% { transform: translateY(5px) rotate(45deg); opacity: 1; }
+  }
+  .hero-credit {
+    position: absolute; right: 24px; bottom: 26px;
+    font-size: 9px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(250,246,241,0.65);
+  }
 
-  @media (max-width: 640px) {
-    .pillar-grid { grid-template-columns: 1fr; }
-    .case { flex-direction: column; gap: 0.5rem; }
-    .case .tag { width: auto; }
-    nav.top .nav-cta { font-size: 0.8rem; padding: 0.5rem 1rem; }
-    header.hero { padding: 2rem 0 3rem; }
-    section { padding: 2.25rem 0; }
+  /* ── FEATURED (phone-style carousel + text) ── */
+  .featured { background: var(--sand); padding: clamp(64px, 8vw, 110px) var(--pad); }
+  .featured-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(40px, 7vw, 96px); }
+  .phone { flex: 0 0 330px; max-width: 330px; position: relative; }
+  .phone-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth;
+    border-radius: 14px; box-shadow: 0 18px 40px rgba(28,43,30,0.18); background: var(--forest);
+  }
+  .phone-track::-webkit-scrollbar { display: none; }
+  .phone-slide { flex: 0 0 100%; aspect-ratio: 9 / 16; scroll-snap-align: center; scroll-snap-stop: always; }
+  .phone-slide img, .phone-slide video { width: 100%; height: 100%; object-fit: cover; }
+  .phone-arrow {
+    position: absolute; top: calc(50% - 40px); width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: rgba(250,246,241,0.9); color: var(--forest); font-size: 20px; line-height: 40px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12); padding: 0; transition: background 0.3s, color 0.3s;
+  }
+  .phone-arrow:hover { background: var(--rose); color: white; }
+  .phone-prev { left: -20px; } .phone-next { right: -20px; }
+  .phone-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .phone-dots button { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: #cfc6b8; cursor: pointer; }
+  .phone-dots button.on { background: var(--forest); }
+  .phone-hint { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 12px; }
+  .featured-text { flex: 1 1 380px; max-width: 500px; text-align: center; }
+  .featured-text .eyebrow { color: var(--sage); }
+  .featured-sub { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
+  .featured-text h2 { font-size: clamp(32px, 3.6vw, 48px); margin-top: 10px; }
+  .featured-text .rule { margin: 24px auto; }
+  .featured-text .body-copy { font-size: 16px; }
+  .text-link {
+    display: inline-block; margin-top: 26px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--forest); text-decoration: none; border-bottom: 1px solid var(--forest); padding-bottom: 4px; transition: color 0.2s, border-color 0.2s;
+  }
+  .text-link:hover { color: var(--rose); border-color: var(--rose); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes drip { to { top: 100%; } }
+
+  /* ── PAST CLIENTS (forest) ── */
+  .clients { background: var(--forest); color: var(--cream); padding: clamp(64px, 8vw, 100px) var(--pad); }
+  .clients .eyebrow { color: var(--rose-lt); }
+  .clients .rule { background: var(--rose-lt); }
+  .clients h2 { color: white; }
+  .client-grid {
+    max-width: 1080px; margin: clamp(40px, 5vw, 64px) auto 0;
+    display: flex; flex-wrap: wrap; justify-content: center; row-gap: clamp(40px, 5vw, 56px); list-style: none;
+  }
+  .client { flex: 0 0 33.333%; padding: 0 clamp(16px, 3vw, 36px); text-align: center; }
+  .client-logo { height: 88px; display: flex; align-items: center; justify-content: center; }
+  .client-logo img {
+    width: auto; object-fit: contain;
+    filter: brightness(0) invert(1); opacity: 0.85; transition: opacity 0.3s;
+  }
+  .client a:hover .client-logo img, .client a:focus-visible .client-logo img { opacity: 1; }
+  .lg-wide { height: 46px; max-width: 170px; }
+  .lg-tall { height: 86px; }
+  .lg-small { height: 58px; }
+  .lg-ua { height: 32px; }
+  .client a { position: relative; display: flex; flex-direction: column; align-items: center; text-decoration: none; padding-bottom: 30px; }
+  .client a:focus-visible { outline: 1px solid var(--rose-lt); outline-offset: 8px; }
+  .client a::after {
+    content: attr(data-name); position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 4px);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap;
+    color: var(--rose-lt); opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  }
+  .client a:hover::after, .client a:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── ABOUT ── */
+  .about { padding: clamp(80px, 10vw, 130px) var(--pad); background: var(--cream); }
+  .about-grid {
+    max-width: 1150px; margin: 0 auto;
+    display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 96px); align-items: center;
+  }
+  .about-photo { aspect-ratio: 4 / 5; overflow: hidden; }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .about h2 { margin-bottom: 28px; }
+  .cred { list-style: none; margin-top: 36px; border-top: 1px solid rgba(28,43,30,0.12); }
+  .cred li {
+    display: flex; justify-content: space-between; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid rgba(28,43,30,0.12); font-size: 14px;
+  }
+  .cred li span:first-child { color: var(--forest); font-weight: 500; }
+  .cred li span:last-child { color: var(--muted); text-align: right; }
+
+  /* ── PORTFOLIO + TABS ── */
+  .portfolio { padding: clamp(80px, 10vw, 120px) 0; background: var(--sand); }
+  .portfolio-head { padding: 0 var(--pad); }
+  .tabs {
+    display: inline-flex; gap: 4px; padding: 4px; margin-top: 36px;
+    border: 1px solid rgba(28,43,30,0.18);
+  }
+  .tab {
+    font-family: inherit; font-size: 11px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase;
+    background: none; border: none; color: var(--muted); padding: 14px 34px; cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .tab:hover { color: var(--forest); }
+  .tab[aria-selected="true"] { background: var(--forest); color: white; }
+  .tab:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+  .panel[hidden] { display: none; }
+  .panel-inner { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+
+  /* staggered reel cards */
+  .reel-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 20px);
+    max-width: 1100px; margin: clamp(40px, 5vw, 64px) auto 0; padding: 0 var(--pad);
+  }
+  .reel-card {
+    position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--forest); color: white;
+  }
+  .reel-card:nth-child(2) { margin-top: clamp(32px, 5vw, 72px); }
+  .reel-card video, .reel-card > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s ease; }
+  .reel-card:hover video, .reel-card:hover > img { transform: scale(1.05); }
+  .reel-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(rgba(28,43,30,0) 50%, rgba(28,43,30,0.7));
+  }
+  .reel-card.is-placeholder > img { filter: saturate(0.6) brightness(0.55); }
+  .reel-soon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    font-size: 9.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+  .reel-soon::before {
+    content: ''; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(232,196,177,0.7);
+    background: conic-gradient(from 0deg, transparent 0 0) ;
+  }
+  .reel-soon::after {
+    content: ''; position: absolute; top: 18px; left: calc(50% - 4px);
+    border-left: 14px solid var(--rose-lt); border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+  }
+  .reel-cap { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 2; }
+  .reel-loc { font-size: 9.5px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose-lt); }
+  .reel-title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; margin-top: 6px; }
+  .reel-toggle {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: white; background: rgba(28,43,30,0.55); border: 1px solid rgba(255,255,255,0.35);
+    padding: 7px 12px; cursor: pointer;
+  }
+  .reel-toggle:hover { background: var(--rose); border-color: var(--rose); }
+
+  .case-head {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end;
+    margin: clamp(64px, 8vw, 100px) 0 32px; padding-bottom: 20px; border-bottom: 1px solid rgba(28,43,30,0.12);
+  }
+  .case-head .eyebrow { color: var(--rose); margin-bottom: 10px; }
+  .case-head .body-copy { font-size: 14px; }
+  .case-section { background: var(--sand); padding: clamp(80px, 10vw, 120px) 0; }
+  .case-head-first { margin-top: 0; }
+  .note { font-size: 12.5px; font-style: italic; color: var(--muted); margin-top: 6px; }
+
+  .gallery { column-count: 3; column-gap: 12px; }
+  .shot { position: relative; overflow: hidden; margin-bottom: 12px; break-inside: avoid; background: var(--cream); }
+  .shot img { width: 100%; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .shot:hover img { transform: scale(1.04); }
+  .shot-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(28,43,30,0.88) 0%, rgba(28,43,30,0.3) 45%, transparent 70%);
+    opacity: 0; transition: opacity 0.4s ease;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 22px;
+  }
+  .shot:hover .shot-overlay, .shot:focus-visible .shot-overlay { opacity: 1; }
+  .shot-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-lt); margin-bottom: 6px; }
+  .shot-caption { font-family: 'Playfair Display', serif; font-size: clamp(13px, 1.4vw, 16px); font-style: italic; color: white; line-height: 1.4; }
+
+  .subhead {
+    display: flex; align-items: baseline; gap: 16px;
+    margin: 64px 0 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(28,43,30,0.12);
+  }
+  .subhead .display { font-size: clamp(20px, 2vw, 26px); }
+
+  .docs { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .doc-card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    padding: 32px; background: var(--forest); text-decoration: none; color: white;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .doc-card:hover { background: var(--forest-2); transform: translateY(-3px); }
+  .doc-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-lt); margin-bottom: 12px; }
+  .doc-title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin-bottom: 10px; }
+  .doc-title em { font-style: italic; color: var(--rose-lt); }
+  .doc-body { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+  .doc-link { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-lt); }
+
+  /* ── SERVICES (dark, alternating rows with photo carousels) ── */
+  .services-wrap { background: var(--cream); padding: 0 var(--pad); }
+  .services {
+    max-width: 1380px; margin: 0 auto;
+    background: linear-gradient(180deg, var(--forest), var(--forest-2));
+    color: var(--cream); padding: clamp(80px, 10vw, 120px) clamp(24px, 6vw, 96px);
+  }
+  .services .eyebrow, .services .svc-num { color: var(--rose-lt); }
+  .services .rule { background: var(--rose-lt); }
+  .services h2 { color: white; }
+  .services h2 em { color: var(--rose-lt); }
+  .svc-row {
+    max-width: 1150px; margin: clamp(64px, 8vw, 100px) auto 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 88px); align-items: center;
+  }
+  .svc-row:nth-child(even) .svc-media { order: 2; }
+  .svc-media { position: relative; }
+  .svc-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: none; aspect-ratio: 4 / 5; background: var(--forest-2);
+  }
+  .svc-track::-webkit-scrollbar { display: none; }
+  .svc-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; overflow: hidden; }
+  .svc-slide img, .svc-slide video { width: 100%; height: 100%; object-fit: cover; }
+  .svc-placeholder {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: linear-gradient(160deg, #2f4433 0%, var(--forest) 75%); border: 1px dashed rgba(232,196,177,0.3);
+  }
+  .svc-placeholder::before { content: ''; width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(232,196,177,0.6); }
+  .svc-placeholder::after {
+    content: ''; position: absolute; top: calc(50% - 26px); left: calc(50% - 5px);
+    border-left: 15px solid var(--rose-lt); border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  }
+  .svc-placeholder span { font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(250,246,241,0.6); }
+  .svc-badge {
+    position: absolute; top: 18px; left: 18px; z-index: 2; pointer-events: none;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;
+    padding: 8px 13px; background: rgba(250,246,241,0.92); color: var(--forest);
+  }
+  .svc-ctrl { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .svc-count { font-family: 'Playfair Display', serif; font-size: 16px; letter-spacing: 0.1em; color: rgba(250,246,241,0.75); min-width: 64px; }
+  .svc-bar { flex: 1; height: 1px; background: rgba(250,246,241,0.2); position: relative; }
+  .svc-bar i { position: absolute; left: 0; top: 0; height: 1px; background: var(--rose-lt); transition: width 0.6s ease; }
+  .svc-arrow {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(250,246,241,0.35);
+    background: none; color: var(--cream); font-size: 15px; cursor: pointer; transition: 0.3s;
+  }
+  .svc-arrow:hover { background: var(--cream); color: var(--forest); border-color: var(--cream); }
+  .svc-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(44px, 5vw, 68px); line-height: 1; }
+  .svc-text h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(26px, 2.8vw, 36px); color: white; margin: 14px 0 10px; }
+  .svc-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: var(--rose-lt); margin-bottom: 18px; text-wrap: balance; }
+  .svc-desc { font-size: 15px; line-height: 1.85; color: rgba(250,246,241,0.7); text-wrap: pretty; }
+  .svc-receive { margin-top: 28px; }
+  .svc-receive .eyebrow { color: var(--sage); }
+  .svc-receive ul { list-style: none; margin-top: 12px; }
+  .svc-receive li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--rose-lt); margin: 0 14px 2px 0; }
+  .svc-receive li { font-size: 14px; color: rgba(250,246,241,0.85); padding: 11px 0; border-bottom: 1px solid rgba(250,246,241,0.12); }
+  .svc-ideal { margin-top: 20px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,246,241,0.5); }
+
+
+  /* ── CONTACT ── */
+  .contact { padding: clamp(90px, 11vw, 140px) var(--pad); background: var(--cream); }
+  .portfolio + .services-wrap { padding-top: 0; }
+  .contact-inner { max-width: 760px; margin: 0 auto; }
+  .contact .body-copy { margin: 0 auto 40px; max-width: 560px; }
+  .contact-note { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .contact-direct {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    max-width: 960px; margin: 64px auto 0; text-align: left;
+  }
+  .contact-direct a {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 150px;
+    padding: 26px 26px 22px; border: 1px solid rgba(28,43,30,0.16); text-decoration: none; color: var(--forest);
+    transition: background 0.35s, color 0.35s, border-color 0.35s;
+  }
+  .contact-direct small { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage); transition: color 0.35s; }
+  .contact-direct span { font-family: 'Playfair Display', serif; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.25; overflow-wrap: anywhere; }
+  .contact-direct i { font-style: normal; font-size: 18px; align-self: flex-end; color: var(--rose); transition: transform 0.35s, color 0.35s; }
+  .contact-direct a:hover { background: var(--forest); color: white; border-color: var(--forest); }
+  .contact-direct a:hover small { color: var(--rose-lt); }
+  .contact-direct a:hover i { color: var(--rose-lt); transform: translateX(4px); }
+
+  footer { background: var(--forest); color: rgba(250,246,241,0.55); text-align: center; padding: 56px var(--pad) 40px; }
+  .ft-name { font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 0.32em; padding-left: 0.32em; text-transform: uppercase; color: var(--cream); }
+  footer .rule { margin: 16px auto 20px; background: var(--rose-lt); }
+  .ft-mail { color: var(--sage); text-decoration: none; font-size: 13px; }
+  .ft-mail:hover { color: var(--rose-lt); }
+  .ft-links { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 24px 0 28px; }
+  .ft-links a { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(250,246,241,0.7); }
+  .ft-links a:hover { color: var(--rose-lt); }
+  footer small { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    padding: 48px 16px; background: rgba(28,43,30,0.94);
+    opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; cursor: pointer;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
+  .lightbox img { max-width: min(92vw, 1400px); max-height: 82vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.4); cursor: default; }
+  .lightbox figcaption { color: var(--sand); font-size: 0.85rem; text-align: center; max-width: 640px; line-height: 1.5; }
+  .lightbox button { position: absolute; background: none; border: none; color: var(--sand); font-size: 2.2rem; line-height: 1; cursor: pointer; padding: 12px; opacity: 0.8; }
+  .lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
+  .lb-close { top: 12px; right: 16px; }
+  .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+  body.lb-lock { overflow: hidden; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1000px) {
+    .nav ul { display: none; }
+    .nav-name { opacity: 1; }
+  }
+  @media (max-width: 800px) {
+    .about-grid, .svc-row, .case-head { grid-template-columns: 1fr; }
+    .svc-row:nth-child(even) .svc-media { order: 0; }
+    .about-photo { max-width: 380px; }
+    .client { flex-basis: 50%; }
+    .contact-direct { grid-template-columns: 1fr; }
+    .contact-direct a { min-height: 0; }
+    .gallery { column-count: 2; column-gap: 8px; }
+    .shot { margin-bottom: 8px; }
+    .reel-cards { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .reel-cards::-webkit-scrollbar { display: none; }
+    .reel-card { scroll-snap-align: center; }
+    .reel-card:nth-child(2) { margin-top: 0; }
+    .hero-credit { display: none; }
+    .hero-wrap { padding: 0; }
+    .phone { flex-basis: 78%; max-width: 78%; }
+    .phone-prev { left: -12px; } .phone-next { right: -12px; }
+  }
+  @media (max-width: 520px) {
+    .client { flex-basis: 100%; }
+    .tabs { display: flex; width: 100%; }
+    .tab { flex: 1; padding: 14px 8px; letter-spacing: 0.16em; }
+    .nav-book { padding: 8px 12px; font-size: 9.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
-<nav class="top">
-  <div class="wrap">
-    <span class="brand">Sharlena Travels</span>
-    <a class="nav-cta" href="#pitch">Partner with me</a>
+<!-- NAV -->
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#top" class="nav-name">Sharlena Luyen</a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#work">Portfolio</a></li>
+      <li><a href="#clients">Past clients</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+    <a href="https://calendly.com/sharlena/personal-meeting" class="nav-book" target="_blank" rel="noopener">Book a call</a>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Hospitality &amp; destination partnerships</span>
-    <h1>Your stay, <em>told well.</em></h1>
-    <p class="lede">
-      I trade editorial photography and content for hosting, so hotels,
-      short-term rentals, and tourism boards get a real portfolio of
-      visuals, not a feed of filtered selfies.
-    </p>
-    <div class="cta-group">
-      <a class="cta-primary" href="#pitch">Start a partnership</a>
-      <a class="cta-secondary" href="https://sharlenaluyen.com/hotel">See the hotel portfolio &rarr;</a>
-    </div>
-  </div>
-</header>
+<main id="top">
 
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>How the trade works</h2>
-      <p>Simple on purpose. You host, I shoot, you keep the gallery.</p>
+<!-- HERO: inset high-res horizontal video -->
+<div class="hero-wrap">
+<section class="hero" aria-label="Introduction">
+  <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="assets/vid/humpback_whale_jumping.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-logo">
+    <h1 class="hero-name">Sharlena Luyen</h1>
+    <div class="rule"></div>
+    <div class="hero-tag">Photography<i>·</i>Short-form video<i>·</i>Stays &amp; experiences</div>
+  </div>
+  <div class="hero-main">
+    <p class="hero-quote">Photo and video that show what it feels like to be there.</p>
+    <a class="btn btn-light" href="#work">View portfolio <span>→</span></a>
+  </div>
+  <a class="hero-scroll" href="#featured" aria-label="Scroll down to discover more">
+    <small>Discover more</small>
+    <div class="hero-line"></div>
+    <div class="hero-chev"></div>
+  </a>
+  <span class="hero-credit">Moorea, Tahiti</span>
+</section>
+</div>
+
+<!-- FEATURED: most recent partner -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="phone">
+      <!-- Swap these photos for the SunStar / Anchorage reels when they're uploaded:
+           <div class="phone-slide"><video src="assets/vid/YOUR-FILE.mp4" muted loop playsinline preload="metadata" aria-label="…"></video></div> -->
+      <div class="phone-track">
+        <div class="phone-slide"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed and leather armchair at SunStar Alaska"></div>
+        <div class="phone-slide"><img src="assets/img/hotel/bed-spread.jpg" alt="A breakfast tray with a SunStar mug and Anchorage maps on the bed" loading="lazy"></div>
+        <div class="phone-slide"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board and Bear Feet Welcome sign at the entry" loading="lazy"></div>
+      </div>
+      <button class="phone-arrow phone-prev" type="button" aria-label="Previous">‹</button>
+      <button class="phone-arrow phone-next" type="button" aria-label="Next">›</button>
+      <div class="phone-dots"></div>
+      <div class="phone-hint">Content created for SunStar Alaska</div>
     </div>
-    <div class="pillar-grid">
-      <div class="pillar">
-        <h3>You host</h3>
-        <p>A stay, a suite, an excursion, whatever fits what you'd want captured.</p>
-      </div>
-      <div class="pillar">
-        <h3>I shoot</h3>
-        <p>Candid, editorial-style photography and video, shot like a guest actually experiencing the place.</p>
-      </div>
-      <div class="pillar">
-        <h3>You keep it</h3>
-        <p>A usable gallery for your own site and marketing, under a clear, non-exclusive license.</p>
-      </div>
+    <div class="featured-text">
+      <p class="eyebrow">Most recent · Autumn 2026</p>
+      <p class="featured-sub">Bed &amp; Breakfast · Anchorage, AK</p>
+      <h2 class="display">SunStar <em>Alaska</em></h2>
+      <div class="rule"></div>
+      <div class="body-copy"><p>A real stay, shot as a guest: arrival, rooms, breakfast, and what's just outside the door. Paired with Welcome Anchorage excursions as a full destination case study.</p></div>
+      <a class="text-link" href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener">Read the case study</a>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Why it looks different</h2>
-      <p>No social feed, no follower count pitch. Just the work.</p>
+<!-- PAST CLIENTS -->
+<section class="clients" id="clients">
+  <div class="center">
+    <p class="eyebrow">Past clients</p>
+    <div class="rule"></div>
+    <h2 class="display h-lg">Created for <em>stays</em> &amp; <em>experiences</em></h2>
+  </div>
+  <ul class="client-grid">
+    <li class="client">
+      <a href="https://www.sunstaralaska.com/" target="_blank" rel="noopener" title="SunStar Alaska" data-name="SunStar Alaska" aria-label="SunStar Alaska (opens in a new tab)">
+        <div class="client-logo"><img class="lg-tall" src="assets/logos/SunStarAlaska_Bear_Primary_fullcolor_rgb.png" alt="SunStar Alaska logo"></div>
+      </a>
+    </li>
+    <li class="client">
+      <a href="https://www.welcomeanchorage.com/" target="_blank" rel="noopener" title="Welcome Anchorage" data-name="Welcome Anchorage" aria-label="Welcome Anchorage (opens in a new tab)">
+        <div class="client-logo"><img class="lg-wide" src="assets/logos/welcome_alaska_logo.png" alt="Welcome Anchorage logo"></div>
+      </a>
+    </li>
+    <li class="client">
+      <a href="https://traildusttours.com/" target="_blank" rel="noopener" title="Trail Dust Offroad Tours" data-name="Trail Dust Offroad Tours" aria-label="Trail Dust Offroad Tours (opens in a new tab)">
+        <div class="client-logo"><img class="lg-wide" src="assets/logos/Traildust_RGB_Color_Dark_Lettermark.png" alt="Trail Dust Offroad Tours logo"></div>
+      </a>
+    </li>
+    <li class="client">
+      <a href="https://hotelmccoy.com/" target="_blank" rel="noopener" title="Hotel McCoy" data-name="Hotel McCoy" aria-label="Hotel McCoy (opens in a new tab)">
+        <div class="client-logo"><img class="lg-small" src="assets/logos/hotel_mccoy.png" alt="Hotel McCoy logo"></div>
+      </a>
+    </li>
+    <li class="client">
+      <a href="https://flandrau.arizona.edu/" target="_blank" rel="noopener" title="University of Arizona · Flandrau Planetarium" data-name="University of Arizona · Flandrau Planetarium" aria-label="University of Arizona · Flandrau Planetarium (opens in a new tab)">
+        <div class="client-logo"><img class="lg-ua" src="assets/logos/university_of_az.png" alt="University of Arizona · Flandrau Planetarium logo"></div>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="assets/img/selfportrait.JPG" alt="Portrait of Sharlena Luyen" loading="lazy">
     </div>
-    <div class="case-list">
-      <div class="case">
-        <span class="tag">Approach</span>
+    <div>
+      <p class="eyebrow">About</p>
+      <div class="rule"></div>
+      <h2 class="display h-lg">I photograph <em>what it feels like</em> to be there.</h2>
+      <div class="body-copy">
+        <p>My training is in portrait photography, which means my eye is trained to find the moment, not manufacture it. I bring that same instinct to places, from rumpled sheets and a coffee gone cold to a reindeer leaning in at the fence.</p>
+        <p>I stay, explore, and take every experience as a guest, then deliver a library of warm, natural-light photos and short-form video that make people feel something about the place.</p>
+      </div>
+      <ul class="cred">
+        <li><span>Portrait photography</span><span>Background</span></li>
+        <li><span>DSLR &amp; mobile</span><span>Hero images and native social content</span></li>
+        <li><span>Natural light</span><span>Edited in Darkroom</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="work">
+  <div class="portfolio-head center">
+    <p class="eyebrow">Portfolio</p>
+    <div class="rule"></div>
+    <h2 class="display h-xl">The <em>Magic</em></h2>
+    <div class="tabs" role="tablist" aria-label="Portfolio category">
+      <button class="tab" role="tab" id="tab-properties" aria-controls="panel-properties" aria-selected="true">Properties</button>
+      <button class="tab" role="tab" id="tab-experiences" aria-controls="panel-experiences" aria-selected="false" tabindex="-1">Experiences</button>
+    </div>
+  </div>
+
+  <!--
+    REEL CARDS: each tab opens with three tall reel cards. Until the reels are uploaded they show a
+    dimmed photo with "Reel coming soon". To swap one in, upload the vertical video to assets/vid/ and
+    replace the whole placeholder <div class="reel-card is-placeholder">…</div> with:
+
+    <div class="reel-card">
+      <video src="assets/vid/YOUR-FILE.mp4" muted loop playsinline preload="metadata" aria-label="Describe the reel"></video>
+      <button class="reel-toggle" type="button" aria-label="Play video">Play</button>
+      <div class="reel-cap"><div class="reel-loc">Place</div><div class="reel-title">Title</div></div>
+    </div>
+  -->
+
+  <!-- PROPERTIES -->
+  <div class="panel" id="panel-properties" role="tabpanel" aria-labelledby="tab-properties" tabindex="0">
+    <div class="reel-cards">
+      <div class="reel-card is-placeholder"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Properties</div><div class="reel-title">Hotel reel</div></div></div>
+      <div class="reel-card is-placeholder"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Properties</div><div class="reel-title">Hotel reel</div></div></div>
+      <div class="reel-card is-placeholder"><img src="assets/img/hotel/bed-spread.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Properties</div><div class="reel-title">Hotel reel</div></div></div>
+    </div>
+
+    <div class="panel-inner">
+      <div class="case-head">
         <div>
-          <h3>Portfolio-first, not follower-first</h3>
-          <p>There's no public social presence to browse here by design. What you're buying is the work itself, viewable in a dedicated portfolio built for hospitality partners.</p>
+          <p class="eyebrow">Case study · Autumn 2026</p>
+          <h3 class="display h-lg">SunStar <em>Alaska</em></h3>
+        </div>
+        <div>
+          <div class="body-copy"><p>A real stay, shot as a guest: arrival, rooms, breakfast, and what's just outside the door.</p></div>
+          <p class="note">Hover each image to see how I'd caption it for the brand.</p>
         </div>
       </div>
-      <div class="case">
-        <span class="tag">Style</span>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed, nightstand, and leather armchair seen through a doorway" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Rooms · Evening light</span><p class="shot-caption">"Lamps on, curtains half drawn. This is the room at 6pm."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/bed-spread.jpg" alt="A breakfast tray with toast, juice, and a SunStar mug on a grey duvet, with Anchorage maps beside it" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Breakfast · In bed</span><p class="shot-caption">"Breakfast on the bed, tomorrow's plan spread out beside it."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board, framed Alaska photos, and a Bear Feet Welcome sign above an entry shelf" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Arrival · The entry</span><p class="shot-caption">"Bear feet welcome. Please remove your shoes."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/artsy-view-hotel-room.jpg" alt="A bed lit by a floor lamp, with the coffee and snack station reflected in a mirror" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Rooms · Through the door</span><p class="shot-caption">"Coffee, water, and snacks within reach. The small things people mention in reviews."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/map-exploring.jpg" alt="A guest kneeling on the floor pointing at an Alaska map surrounded by Anchorage guides" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Outside the door · Planning</span><p class="shot-caption">"Every trip starts on the floor with a map and a finger on the place you've always wanted to go."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/breakfast.jpg" alt="An overhead view of a breakfast table of waffles, fruit, hash, and juice with a tattooed arm reaching for toast" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Breakfast · The table</span><p class="shot-caption">"Cooked to order. Someone is already reaching for the toast."</p></figcaption>
+        </figure>
+      </div>
+      <div class="docs">
+        <a class="doc-card" href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener">
+          <div>
+            <div class="doc-tag">Case study · PDF</div>
+            <div class="doc-title">SunStar <em>Alaska.</em></div>
+            <div class="doc-body">The full story of the stay: arrival, rooms, breakfast, the residents, and what's just outside the door.</div>
+          </div>
+          <span class="doc-link">Read the case study →</span>
+        </a>
+        <a class="doc-card" href="assets/pdfs/sharlena_luyen_sunstar_trifold.pdf" target="_blank" rel="noopener">
+          <div>
+            <div class="doc-tag">Print piece · PDF</div>
+            <div class="doc-title">The SunStar <em>trifold.</em></div>
+            <div class="doc-body">A guest-facing brochure built from the shoot: rooms, breakfast, the neighborhood, and a direct-booking offer.</div>
+          </div>
+          <span class="doc-link">View the trifold →</span>
+        </a>
+        <a class="doc-card" href="/hotel">
+          <div>
+            <div class="doc-tag">Hotel portfolio · Page</div>
+            <div class="doc-title">More <em>hotel</em> work.</div>
+            <div class="doc-body">The full hotel page, including spec work and what a property partnership includes.</div>
+          </div>
+          <span class="doc-link">See the hotel page →</span>
+        </a>
+      </div>
+      <div class="subhead">
+        <span class="eyebrow">Spec work</span>
+        <h3 class="display">The kind of content I'd create for <em>your</em> property</h3>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony with camp chairs looking out over misty rice terraces" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Interior · Natural light</span><p class="shot-caption">"The afternoon finds its way in here every day at the same time. The guests never mind."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock beside a puzzle book and banana, with a garden, a cat, and mountains beyond" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Amenity · Natural context</span><p class="shot-caption">"Just picked a banana off of a tree to sit by the gardens on the property, accompanied by volcanoes and a stray cat."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/exterior-golden-hour.jpg" alt="Gothic spires silhouetted against a cloudy sky above a canal and stone bridge" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Exterior · Golden hour</span><p class="shot-caption">"Some places look better at dusk. This is one of them."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/interior-atmosphere.jpg" alt="A woman reading a menu at a candlelit table in a glass-walled restaurant" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Interior · Atmosphere</span><p class="shot-caption">"You don't have to be a guest to feel at home in the lobby."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/detail-still-life.jpg" alt="A hand holding an iced taro drink with a CH-YEAH! sticker on the cup" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Detail · Still life</span><p class="shot-caption">"The kind of cup you take a photo of before you pick it up."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/architecture-facade.jpg" alt="A row of ornate guild-house facades on a sunny square" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Architecture · Facade</span><p class="shot-caption">"First impressions. Make them count."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/hotel/surroundings-destination.jpg" alt="A passenger reflected in a bus window over green countryside at sunset" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Surroundings · Destination</span><p class="shot-caption">"The neighborhood is part of the stay. This is why people choose location."</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCES -->
+  <div class="panel" id="panel-experiences" role="tabpanel" aria-labelledby="tab-experiences" tabindex="0" hidden>
+    <div class="reel-cards">
+      <div class="reel-card is-placeholder"><img src="assets/img/excursions/dogsled-aspens.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Experiences</div><div class="reel-title">Experience reel</div></div></div>
+      <div class="reel-card is-placeholder"><img src="assets/img/excursions/reindeer-velvet.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Experiences</div><div class="reel-title">Experience reel</div></div></div>
+      <div class="reel-card is-placeholder"><img src="assets/img/excursions/sunset-trail.jpg" alt="" loading="lazy"><span class="reel-soon">Reel coming soon</span><div class="reel-cap"><div class="reel-loc">Experiences</div><div class="reel-title">Experience reel</div></div></div>
+    </div>
+
+    <p class="center" style="margin-top:48px;"><a class="text-link" href="#anchorage">See the Welcome Anchorage case study ↓</a></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-wrap">
+<section class="services" id="services">
+  <div class="center">
+    <p class="eyebrow">Services</p>
+    <div class="rule"></div>
+    <h2 class="display h-lg">Created for <em>your</em> property or destination</h2>
+  </div>
+
+  <div class="svc-rows">
+    <div class="svc-row">
+      <div class="svc-media">
+        <div class="svc-track">
+          <div class="svc-slide"><img src="assets/img/hotel/arrival-bed-suitcase.jpg" alt="Rumpled white bedding on a sleigh bed with a gold suitcase beside it" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/hotel/moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed and leather armchair" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/hotel/breakfast.jpg" alt="An overhead view of a breakfast table" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/hotel/welcome-letter-board.jpg" alt="A welcome letter board above an entry shelf" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony looking out over misty rice terraces" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock with a garden and mountains beyond" loading="lazy"></div>
+        </div>
+        <div class="svc-badge">Photography</div>
+        <div class="svc-ctrl"><div class="svc-count"></div><div class="svc-bar"><i></i></div><button class="svc-arrow" data-dir="-1" aria-label="Previous photo">←</button><button class="svc-arrow" data-dir="1" aria-label="Next photo">→</button></div>
+      </div>
+      <div class="svc-text">
+        <div class="svc-num">01</div>
+        <h3>Hotel &amp; Stay Photography</h3>
+        <p class="svc-tagline">Content that sells the feeling of being there.</p>
+        <p class="svc-desc">Natural-light, editorial photography of your rooms, breakfast, details, and what's just outside the door, shot the way a guest actually moves through the place.</p>
+        <div class="svc-receive">
+          <p class="eyebrow">What you receive</p>
+          <ul>
+            <li>20+ high-resolution, edited photos</li>
+            <li>Horizontal and vertical versions of every key image</li>
+            <li>Hero selects within 48 hours for campaign deadlines</li>
+          </ul>
+        </div>
+        <p class="svc-ideal">Ideal for · Website · OTA listings · Print</p>
+      </div>
+    </div>
+
+    <div class="svc-row">
+      <div class="svc-media">
+        <div class="svc-track">
+          <div class="svc-slide"><video src="assets/vid/humpback_whale_jumping.mp4" muted loop playsinline preload="none" aria-label="A humpback whale breaching off Moorea, Tahiti"></video></div>
+          <!-- REEL PLACEHOLDERS: replace each with
+               <div class="svc-slide"><video src="assets/vid/YOUR-FILE.mp4" muted loop playsinline preload="none" aria-label="Describe the reel"></video></div> -->
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+          <div class="svc-slide svc-placeholder" aria-hidden="true"><span>Reel coming soon</span></div>
+        </div>
+        <div class="svc-badge">Video</div>
+        <div class="svc-ctrl"><div class="svc-count"></div><div class="svc-bar"><i></i></div><button class="svc-arrow" data-dir="-1" aria-label="Previous video">←</button><button class="svc-arrow" data-dir="1" aria-label="Next video">→</button></div>
+      </div>
+      <div class="svc-text">
+        <div class="svc-num">02</div>
+        <h3>Short-Form Video</h3>
+        <p class="svc-tagline">Warm, unhurried, and cinematic.</p>
+        <p class="svc-desc">30–90 second atmospheric clips shot on DSLR and mobile, so they work as polished website features and still feel native on social.</p>
+        <div class="svc-receive">
+          <p class="eyebrow">What you receive</p>
+          <ul>
+            <li>2 edited short-form videos</li>
+            <li>Vertical and horizontal versions</li>
+            <li>Ready to post, no extra editing needed</li>
+          </ul>
+        </div>
+        <p class="svc-ideal">Ideal for · Instagram Reels · Website · OTA video</p>
+      </div>
+    </div>
+
+    <div class="svc-row">
+      <div class="svc-media">
+        <div class="svc-track">
+          <div class="svc-slide"><img src="assets/img/excursions/dogsled-aspens.jpg" alt="View over a dog sled's handlebar through golden aspens" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/excursions/reindeer-closeup.jpg" alt="A reindeer leaning toward the camera at a fence" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/excursions/bear-on-rocks.jpg" alt="A brown bear on mossy rocks in misty grass" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/excursions/glacial-river.jpg" alt="A turquoise glacial river reflecting a mountain" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/excursions/highland-calves.jpg" alt="Two shaggy highland calves at a fence" loading="lazy"></div>
+          <div class="svc-slide"><img src="assets/img/excursions/car-mirror-mountain.jpg" alt="A side mirror reflecting a mountain road" loading="lazy"></div>
+        </div>
+        <div class="svc-badge">Experiences</div>
+        <div class="svc-ctrl"><div class="svc-count"></div><div class="svc-bar"><i></i></div><button class="svc-arrow" data-dir="-1" aria-label="Previous photo">←</button><button class="svc-arrow" data-dir="1" aria-label="Next photo">→</button></div>
+      </div>
+      <div class="svc-text">
+        <div class="svc-num">03</div>
+        <h3>Experiences &amp; Destinations</h3>
+        <p class="svc-tagline">Content that sells the seat, not just the scenery.</p>
+        <p class="svc-desc">Tours, trails, wildlife, and local experiences taken the way a visitor would take them, with a plus one in the frame so the content shows someone actually having the experience.</p>
+        <div class="svc-receive">
+          <p class="eyebrow">What you receive</p>
+          <ul>
+            <li>Photo and video across every experience</li>
+            <li>Organized by itinerary and labeled</li>
+            <li>One cohesive, warm edit across the library</li>
+          </ul>
+        </div>
+        <p class="svc-ideal">Ideal for · Tourism boards · Tour operators · Partner channels</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- WELCOME ANCHORAGE CASE STUDY -->
+<section class="case-section" id="anchorage">
+    <div class="panel-inner">
+      <div class="case-head case-head-first">
         <div>
-          <h3>Lived-in, not staged</h3>
-          <p>The aesthetic leans candid and editorial: a place as someone would actually move through it, not a styled flat-lay.</p>
+          <p class="eyebrow">Case study · September 2026</p>
+          <h3 class="display h-lg">Welcome <em>Anchorage</em></h3>
+        </div>
+        <div>
+          <div class="body-copy"><p>Reindeer farm, dog sledding, wildlife, and trails, shot the way a traveler would live them.</p></div>
+          <p class="note">Hover each image to see how I'd caption it for your brand.</p>
         </div>
       </div>
-      <div class="case">
-        <span class="tag">Alaska, 2026</span>
-        <div>
-          <h3>Sunstar Alaska &amp; Welcome Anchorage</h3>
-          <p>A women-owned Anchorage stay paired with dog sledding and wildlife conservation excursions, documented as a full destination case study.</p>
-        </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="assets/img/excursions/wetlands-boardwalk.jpg" alt="A wet boardwalk curving toward a mountain through autumn wetlands" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Trails · Wildlife center</span><p class="shot-caption">"Rain on the boardwalk, mountain at the end of it. Bring a jacket, skip the umbrella."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/dogsled-aspens.jpg" alt="Dog team running down a trail lined with golden aspens" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Dog sledding</span><p class="shot-caption">"The best seat on the trail is the one at the back, with fall color all the way down."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/reindeer-velvet.jpg" alt="A reindeer with velvet antlers looking toward the camera, mountains behind" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Reindeer farm</span><p class="shot-caption">"Velvet season. He came over to say hello before we'd even opened the gate."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/bear-on-rocks.jpg" alt="A brown bear on mossy rocks in misty autumn grass with a raven overhead" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Wildlife</span><p class="shot-caption">"Fog, a raven overhead, and a bear who clearly owns the place."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/dogsled-mud-trail.jpg" alt="Sled dogs from behind on a muddy trail between yellow birch trees" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Dog sledding</span><p class="shot-caption">"Muddy, loud, and exactly as good as it sounds."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/porcupine.jpg" alt="A porcupine standing on its hind legs against a wire fence" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Wildlife</span><p class="shot-caption">"Somebody wanted a closer look at us, too."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/glacial-river.jpg" alt="A turquoise glacial river reflecting a mountain and autumn trees" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Outside the door</span><p class="shot-caption">"Glacier water, just beyond the stay."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/reindeer-closeup.jpg" alt="A close-up of a reindeer with long antlers leaning toward the camera at a fence" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Reindeer farm</span><p class="shot-caption">"A reindeer leaning in at the fence. This is the moment people book for."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/car-mirror-mountain.jpg" alt="A side mirror reflecting a mountain road lined with autumn trees" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">The drive</span><p class="shot-caption">"Objects in mirror are closer than they appear. So is the mountain."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/highland-calves.jpg" alt="Two shaggy highland calves at a wire fence" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Farm visit</span><p class="shot-caption">"The welcome committee has opinions about the snacks."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/sunset-trail.jpg" alt="Low sun over a lake and mountains seen through trees on a leaf-covered trail" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Trails</span><p class="shot-caption">"The trail ends at the water, and the light is doing the rest."</p></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/excursions/reindeer-mountain.jpg" alt="Reindeer resting in a field below a snow-capped mountain" loading="lazy" data-lb>
+          <figcaption class="shot-overlay"><span class="shot-tag">Reindeer farm</span><p class="shot-caption">"A quiet afternoon at the farm, with a very large mountain for a backdrop."</p></figcaption>
+        </figure>
       </div>
+      <div class="docs">
+        <a class="doc-card" href="assets/pdfs/sharlena_luyen_welcome_anchorage_case_study.pdf" target="_blank" rel="noopener">
+          <div>
+            <div class="doc-tag">Tour &amp; excursion case study · PDF</div>
+            <div class="doc-title">Welcome <em>Anchorage.</em></div>
+            <div class="doc-body">The full story of the excursions: reindeer farm, dog sledding, wildlife, and trails.</div>
+          </div>
+          <span class="doc-link">Download the case study →</span>
+        </a>
+        <a class="doc-card" href="assets/pdfs/sharlena_luyen_alaska_destination_case_study.pdf" target="_blank" rel="noopener">
+          <div>
+            <div class="doc-tag">Destination case study · PDF</div>
+            <div class="doc-title">Alaska, <em>end to end.</em></div>
+            <div class="doc-body">The stay and the experiences from the same trip, together in one document.</div>
+          </div>
+          <span class="doc-link">Download the case study →</span>
+        </a>
+        <a class="doc-card" href="/destination">
+          <div>
+            <div class="doc-tag">Destination proposal · Page</div>
+            <div class="doc-title">Send <em>two of us.</em></div>
+            <div class="doc-body">How a hosted trip for a photographer and a plus one works, and what you receive.</div>
+          </div>
+          <span class="doc-link">See the proposal →</span>
+        </a>
+      </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact center" id="contact">
+  <div class="contact-inner">
+    <p class="eyebrow">Let's talk</p>
+    <div class="rule"></div>
+    <h2 class="display h-xl">Ready to show them what it's <em>really like?</em></h2>
+    <div class="body-copy" style="margin-top:24px;"><p>Book a free 20-minute call. We'll talk through your property or destination, what you'd like captured, and whether a partnership makes sense for both of us.</p></div>
+    <a class="btn btn-rose" href="https://calendly.com/sharlena/personal-meeting" target="_blank" rel="noopener">Book a call <span>→</span></a>
+    <p class="contact-note">No commitment. No sales pitch.</p>
+    <div class="contact-direct">
+      <a class="js-email" href="#contact" data-u="em" data-d="moc.slevartanelrahs"><small>Email me</small><span>me [at] sharlenatravels [dot] com</span><i aria-hidden="true">→</i></a>
+      <a href="/hotel"><small>For hotels &amp; stays</small><span>Hotel portfolio</span><i aria-hidden="true">→</i></a>
+      <a href="/destination"><small>For tourism boards</small><span>Destination proposal</span><i aria-hidden="true">→</i></a>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="portfolio-card">
-      <h2>See the work</h2>
-      <p>A dedicated hospitality photography portfolio built for partners considering a trade.</p>
-      <a class="cta-primary" href="https://sharlenaluyen.com/hotel">View the portfolio</a>
-    </div>
-  </div>
-</section>
-
-<section id="pitch">
-  <div class="wrap">
-    <div class="pitch-card">
-      <h2>Let's talk about a stay</h2>
-      <p>Tell me a bit about your property or destination and what you'd want captured. I'll follow up with a short pitch deck and a content-for-stay agreement template.</p>
-      <a class="cta-primary" href="mailto:hello@sharlenatravels.com">Pitch a partnership</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap">
-    &copy; <span id="year"></span> DodoBumBum LLC. All rights reserved.
+  <div class="ft-name">Sharlena Luyen</div>
+  <div class="rule"></div>
+  <a class="ft-mail js-email" href="#contact" data-u="em" data-d="moc.slevartanelrahs"><span>me [at] sharlenatravels [dot] com</span></a>
+  <div class="ft-links">
+    <a href="#work">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="/hotel">Hotels</a>
+    <a href="/destination">Destinations</a>
+    <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
   </div>
+  <small>&copy; <span id="year"></span> DodoBumBum LLC · Photography · Short-form video</small>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Email: stored reversed and split so scrapers reading the HTML don't find an address;
+  // the real mailto link is built only in the visitor's browser.
+  document.querySelectorAll('.js-email').forEach(a => {
+    const rev = str => str.split('').reverse().join('');
+    const addr = rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d);
+    a.href = 'mai' + 'lto:' + addr;
+    a.querySelector('span').textContent = addr;
+  });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav: show the name and a border once the hero scrolls past
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 400);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Hero video: keep it looping. Some servers don't support seeking, which can stop the
+  // built-in loop, so restart it by hand when it ends and resume when the tab comes back.
+  const heroVideo = document.getElementById('hero-video');
+  const playHero = () => heroVideo.play().catch(() => {});
+  heroVideo.addEventListener('ended', () => {
+    heroVideo.currentTime = 0;
+    heroVideo.play().catch(() => { heroVideo.load(); playHero(); });
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) playHero(); });
+  playHero();
+
+  // Tabs: Properties / Experiences (also reachable via #properties / #experiences)
+  (() => {
+    const tabs = [...document.querySelectorAll('.tab')];
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      document.querySelectorAll('.panel video').forEach(v => { if (v.offsetParent === null) v.pause(); });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          select(tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length], true);
+        }
+      });
+    });
+    const fromHash = () => {
+      const t = document.getElementById('tab-' + location.hash.slice(1));
+      if (t) { select(t); document.getElementById('work').scrollIntoView(); }
+    };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  })();
+
+  // Videos in reel cards and service carousels: play muted while on screen
+  (() => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(({ target: v, isIntersecting }) => {
+        if (isIntersecting && !v.dataset.userPaused && !reduceMotion) v.play().catch(() => {});
+        else if (!isIntersecting) v.pause();
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video').forEach(v => {
+      io.observe(v);
+      const btn = v.parentElement.querySelector('.reel-toggle');
+      if (!btn) return;
+      const sync = () => {
+        btn.textContent = v.paused ? 'Play' : 'Pause';
+        btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+      };
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      btn.addEventListener('click', () => {
+        if (v.paused) { delete v.dataset.userPaused; v.play(); }
+        else { v.dataset.userPaused = '1'; v.pause(); }
+      });
+    });
+  })();
+
+  // Featured phone carousel: arrows + dots
+  document.querySelectorAll('.phone').forEach(phone => {
+    const track = phone.querySelector('.phone-track');
+    const n = track.children.length;
+    const dots = phone.querySelector('.phone-dots');
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Show slide ' + (i + 1));
+      d.addEventListener('click', () => go(i));
+      dots.appendChild(d);
+    }
+    const sync = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur()));
+    phone.querySelector('.phone-prev').addEventListener('click', () => go(cur() - 1));
+    phone.querySelector('.phone-next').addEventListener('click', () => go(cur() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    sync();
+  });
+
+  // Service carousels: arrows, counter, progress bar
+  document.querySelectorAll('.svc-media').forEach(media => {
+    const track = media.querySelector('.svc-track');
+    const slides = track.children.length;
+    const count = media.querySelector('.svc-count');
+    const bar = media.querySelector('.svc-bar i');
+    const arrows = media.querySelectorAll('.svc-arrow');
+    const pad = n => String(n).padStart(2, '0');
+    const update = () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      count.textContent = pad(i + 1) + ' / ' + pad(slides);
+      bar.style.width = ((i + 1) / slides * 100) + '%';
+    };
+    if (slides < 2) arrows.forEach(a => a.hidden = true);
+    arrows.forEach(a => a.addEventListener('click', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (i + Number(a.dataset.dir) + slides) % slides;
+      track.scrollTo({ left: next * track.clientWidth });
+    }));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+
+  // Lightbox: click a photo to enlarge it; arrows move through photos in view
+  (() => {
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('figcaption');
+    let list = [], index = 0, lastFocus = null;
+    const visible = () => [...document.querySelectorAll('img[data-lb]')].filter(i => i.offsetParent !== null);
+    const show = i => {
+      index = (i + list.length) % list.length;
+      const img = list[index];
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      const quote = img.closest('figure')?.querySelector('.shot-caption');
+      lbCap.textContent = quote ? quote.textContent : img.alt;
+    };
+    const open = img => {
+      list = visible();
+      lastFocus = document.activeElement;
+      show(list.indexOf(img));
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lb-lock');
+      lb.querySelector('.lb-close').focus();
+    };
+    const close = () => {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lb-lock');
+      if (lastFocus) lastFocus.focus();
+    };
+    document.querySelectorAll('img[data-lb]').forEach(img => {
+      const target = img.closest('figure');
+      target.tabIndex = 0;
+      target.setAttribute('role', 'button');
+      target.setAttribute('aria-label', 'Enlarge photo: ' + img.alt);
+      target.style.cursor = 'pointer';
+      target.addEventListener('click', () => open(img));
+      target.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+      });
+    });
+    lb.addEventListener('click', e => {
+      if (e.target.closest('.lb-prev')) return show(index - 1);
+      if (e.target.closest('.lb-next')) return show(index + 1);
+      if (e.target !== lbImg) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(index - 1);
+      else if (e.key === 'ArrowRight') show(index + 1);
+    });
+  })();
+</script>
 </body>
 </html>
