@@ -12,7 +12,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hotel Content by Sharlena Luyen</title>
+<title>Hotel Content by Sharlena Travels</title>
 <link rel="preload" as="image" href="assets/img/hotel/Anchorage_AK_arrival-bed-suitcase.avif" type="image/avif" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
   p, li, blockquote, figcaption { text-wrap: pretty; }
 
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 
   body {
     font-family: 'Inter', sans-serif;
@@ -50,67 +50,76 @@
     overflow-x: hidden;
   }
 
-  /* ── BYLINE NAV ── */
+  /* ── HEADER (pinned on every page): download bar on top, section nav beneath ── */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    border-bottom: 1px solid transparent; transition: background 0.4s, border-color 0.3s;
+  }
+  .site-header.scrolled { background: var(--cream); border-color: rgba(28,43,30,0.08); }
   .byline {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 48px;
-    mix-blend-mode: normal;
-    transition: background 0.4s, padding 0.3s;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px 16px; transition: padding 0.3s;
   }
-  .byline.scrolled {
-    background: var(--cream);
-    padding: 14px 48px;
-    border-bottom: 1px solid rgba(28,43,30,0.08);
-  }
+  .site-header.scrolled .byline { padding: 12px 48px 10px; }
   .byline-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cream);
-    text-decoration: none;
-    transition: color 0.4s;
+    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--cream); text-decoration: none; transition: color 0.4s;
   }
-  .byline.scrolled .byline-name { color: var(--forest); }
+  .site-header.scrolled .byline-name { color: var(--forest); }
   .byline-actions { display: flex; gap: 10px; }
   .byline-cta {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cream);
-    text-decoration: none;
-    padding: 9px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.2;
-    border: 1px solid rgba(250,246,241,0.5);
-    border-radius: 2px;
-    transition: all 0.3s;
+    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none; padding: 9px 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
+    border: 1px solid rgba(250,246,241,0.5); border-radius: 2px; transition: all 0.3s;
   }
-  .byline-cta-sub {
-    font-size: 8px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    opacity: 0.7;
-    margin-top: 2px;
+  .byline-cta-sub { font-size: 8px; font-weight: 500; letter-spacing: 0.18em; opacity: 0.7; margin-top: 2px; }
+  .site-header.scrolled .byline-cta { color: var(--forest); border-color: var(--forest); }
+  .byline-cta:hover { background: var(--rose); border-color: var(--rose); color: var(--cream) !important; }
+
+  .secnav { border-top: 1px solid rgba(250,246,241,0.16); transition: border-color 0.3s; }
+  .site-header.scrolled .secnav { border-color: rgba(28,43,30,0.08); }
+  .secnav ul {
+    display: flex; gap: clamp(24px, 3.4vw, 52px); list-style: none; margin: 0; padding: 0 24px;
+    overflow-x: auto; scrollbar-width: none;
   }
-  .byline.scrolled .byline-cta {
-    color: var(--forest);
-    border-color: var(--forest);
+  .secnav ul::-webkit-scrollbar { display: none; }
+  .secnav li:first-child { margin-left: auto; }
+  .secnav li:last-child { margin-right: auto; }
+  .secnav a {
+    position: relative; display: block; padding: 12px 0 15px;
+    font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+    white-space: nowrap; text-decoration: none; color: rgba(250,246,241,0.72); transition: color 0.25s;
   }
-  .byline-cta:hover {
-    background: var(--rose);
-    border-color: var(--rose);
-    color: var(--cream) !important;
+  .secnav a::after {
+    content: ''; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--rose-lt); transform: translateX(-50%) scale(0); transition: transform 0.3s;
+  }
+  .secnav a:hover, .secnav a.is-active, .secnav a[aria-current="page"] { color: var(--cream); }
+  .secnav a:hover::after, .secnav a.is-active::after, .secnav a[aria-current="page"]::after { transform: translateX(-50%) scale(1); }
+  .site-header.scrolled .secnav a { color: var(--muted); }
+  .site-header.scrolled .secnav a:hover, .site-header.scrolled .secnav a.is-active, .site-header.scrolled .secnav a[aria-current="page"] { color: var(--forest); }
+  .site-header.scrolled .secnav a::after { background: var(--rose); }
+  .site-header a:focus-visible { outline: 1px solid var(--rose); outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .byline, .site-header.scrolled .byline { padding-left: 24px; padding-right: 24px; }
+  }
+  /* Phones: keep every top-bar button on screen */
+  @media (max-width: 560px) {
+    .byline, .site-header.scrolled .byline { padding: 12px 16px; gap: 12px; }
+    .byline-actions { gap: 6px; }
+    .byline-cta { font-size: 10px; padding: 9px 10px; min-height: 40px; text-align: center; white-space: nowrap; }
+    .byline-cta-sub { display: none; }
+    .secnav ul { gap: 22px; padding: 0 16px; }
+    .secnav a { font-size: 10px; letter-spacing: 0.18em; }
+  }
+  @media (max-width: 359px) {
+    .byline-cta { white-space: normal; }
+  }
+  @media (max-width: 480px) {
+    .byline:has(.byline-cta:nth-child(3)) .byline-name { display: none; }
+    .byline:has(.byline-cta:nth-child(3)) { justify-content: center; }
   }
 
   /* ── HERO ── */
@@ -276,6 +285,10 @@
     font-style: italic;
     margin-top: 10px;
   }
+  .cta-accent {
+    color: color-mix(in srgb, var(--rose) 80%, var(--forest));
+    font-weight: 500;
+  }
   .grid {
     max-width: 1200px;
     margin: 0 auto;
@@ -361,6 +374,37 @@
   .grid-spec .grid-item:nth-child(7)  { grid-column: 6/13; grid-row: 4 / span 2; }
 
   .grid-spec .grid-item:nth-child(3) .photo img { object-position: center 20%; }
+
+  /* Repeating seven-photo bento for longer case studies */
+  .grid-repeat { grid-auto-rows: 260px; grid-auto-flow: row dense; }
+  .grid-repeat .grid-item:nth-child(7n+1) { grid-column: span 7; grid-row: span 2; }
+  .grid-repeat .grid-item:nth-child(7n+2) { grid-column: span 5; grid-row: span 2; }
+  .grid-repeat .grid-item:nth-child(7n+3),
+  .grid-repeat .grid-item:nth-child(7n+4),
+  .grid-repeat .grid-item:nth-child(7n+5) { grid-column: span 4; }
+  .grid-repeat .grid-item:nth-child(7n+6) { grid-column: span 5; grid-row: span 2; }
+  .grid-repeat .grid-item:nth-child(7n+7) { grid-column: span 7; grid-row: span 2; }
+
+  /* ── REELS (vertical video cards) ── */
+  .reel-cards { max-width: 1200px; margin: 0 auto 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .reel-card { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 3px; background: var(--forest); color: var(--cream); }
+  .reel-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .reel-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(28,43,30,0) 50%, rgba(28,43,30,0.75)); }
+  .reel-cap { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; }
+  .reel-loc { font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose-lt); }
+  .reel-title { font-family: 'Playfair Display', serif; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.15; margin-top: 6px; text-wrap: balance; }
+  .reel-cta { margin-top: 10px; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,246,241,0.75); }
+  .reel-toggle {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    font-family: inherit; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cream); background: rgba(28,43,30,0.55); border: 1px solid rgba(250,246,241,0.35); padding: 7px 12px; cursor: pointer;
+  }
+  .reel-toggle:hover { background: var(--rose); border-color: var(--rose); }
+  @media (max-width: 900px) {
+    .reel-cards { grid-template-columns: repeat(4, 62%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .reel-cards::-webkit-scrollbar { display: none; }
+    .reel-card { scroll-snap-align: center; }
+  }
 
   /* ── CASE STUDY DOWNLOADS ── */
   .casestudy-docs {
@@ -675,32 +719,8 @@
   }
   .cta-guidelines-link:hover { color: var(--rose-lt); border-color: var(--rose-lt); }
 
-  /* ── FOOTER ── */
-  footer {
-    padding: 32px 48px;
-    background: var(--forest);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  footer .name {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(250,246,241,0.5);
-  }
-  footer .email {
-    font-size: 12px;
-    color: var(--sage);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  footer .email:hover { color: var(--rose-lt); }
-
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    .byline, footer { padding-left: 24px; padding-right: 24px; }
     .hero-content { padding: 0 24px 56px; }
     .intro { grid-template-columns: 1fr; gap: 40px; padding: 72px 24px; }
     .portfolio-section { padding: 64px 24px; }
@@ -721,6 +741,9 @@
     .grid-spec .grid-item:nth-child(6) { grid-column: 2/3; grid-row: 4; }
     .grid-spec .grid-item:nth-child(7) { grid-column: 1/3; grid-row: 5; }
     .grid-spec { grid-auto-rows: 200px; }
+    .grid-repeat { grid-auto-rows: 180px; }
+    .grid-repeat .grid-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+    .grid-repeat .grid-item:nth-child(7n+1), .grid-repeat .grid-item:nth-child(7n+4), .grid-repeat .grid-item:nth-child(7n+7) { grid-column: span 2; grid-row: span 2; }
     .deliverables-section { padding: 72px 24px; }
     .deliverables-grid { grid-template-columns: 1fr; gap: 2px; }
     .deliverable-item:last-child:nth-child(3n+2) { grid-column: auto; }
@@ -734,24 +757,36 @@
     .section-wrap { padding: 0 24px; }
   }
 
-  /* Phones: keep every top-bar button on screen */
-  @media (max-width: 560px) {
-    .byline, .byline.scrolled { padding: 12px 16px; gap: 12px; }
-    .byline-actions { gap: 6px; }
-    .byline-cta { font-size: 10px; padding: 9px 10px; min-height: 40px; text-align: center; white-space: nowrap; }
-    .byline-cta-sub { display: none; }
-  }
-  @media (max-width: 359px) {
-    .byline-cta { white-space: normal; }
-  }
-  @media (max-width: 480px) {
-    .byline:has(.byline-cta:nth-child(3)) .byline-name { display: none; }
-    .byline:has(.byline-cta:nth-child(3)) { justify-content: center; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+
+  /* ── FOOTER (shared) ── */
+  footer { background: var(--forest); color: rgba(250,246,241,0.55); text-align: center; padding: 56px clamp(24px, 5vw, 64px) 40px; }
+  .ft-name { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.22em; padding-left: 0.22em; text-transform: uppercase; color: var(--cream); }
+  footer .rule { width: 40px; height: 1px; margin: 16px auto 20px; background: var(--rose-lt); }
+  .ft-mail { color: var(--sage); text-decoration: none; font-size: 13px; }
+  .ft-mail:hover { color: var(--rose-lt); }
+  .ft-links { display: flex; justify-content: center; gap: 0 28px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .ft-links a { display: inline-block; padding: 12px 0; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(250,246,241,0.7); }
+  .ft-links a:hover { color: var(--rose-lt); }
+  footer small { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  /* ── VIDEO: click anywhere on a video to play it ── */
+  .vid { position: relative; cursor: pointer; }
+  .vid .reel-toggle { position: absolute; top: 14px; right: 14px; z-index: 3; }
+  .vid-play {
+    position: absolute; top: 50%; left: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    border-radius: 50%; border: 1px solid rgba(250,246,241,0.75); background: rgba(28,43,30,0.45);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    pointer-events: none; opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  }
+  .vid-play::after {
+    content: ''; position: absolute; top: 50%; left: 50%; margin: -9px 0 0 -5px;
+    border-left: 15px solid var(--cream); border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+  }
+  .vid[data-state="paused"] .vid-play { opacity: 1; }
+  .vid:hover .vid-play { transform: scale(1.06); }
 
   /* LIGHTBOX */
   .shot, .grid-item, .photo, .plusone-photo { cursor: pointer; }
@@ -787,14 +822,23 @@
 <body>
 
 <!-- NAV -->
-<nav class="byline" id="byline">
-  <a href="/hotel" class="byline-name">Sharlena Luyen</a>
-  <div class="byline-actions">
-    <a href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="byline-cta">Case Study<span class="byline-cta-sub">download</span></a>
-    <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener" class="byline-cta">Portfolio<span class="byline-cta-sub">download</span></a>
-    <a href="https://calendly.com/sharlena/personal-meeting" class="byline-cta">Book a Call</a>
-  </div>
-</nav>
+<header class="site-header" id="nav">
+  <nav class="byline" aria-label="Downloads and booking">
+    <a href="/hotel" class="byline-name">Sharlena Travels</a>
+    <div class="byline-actions">
+      <a href="assets/case_studies/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="byline-cta">Case Study<span class="byline-cta-sub">download</span></a>
+      <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener" class="byline-cta">Portfolio<span class="byline-cta-sub">download</span></a>
+      <a href="https://calendly.com/sharlena/personal-meeting" target="_blank" rel="noopener" class="byline-cta">Book a Call</a>
+    </div>
+  </nav>
+  <nav class="secnav" aria-label="Sections">
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#work">Portfolio</a></li>
+      <li><a href="/#services">Services</a></li>
+    </ul>
+  </nav>
+</header>
 
 <!-- HERO -->
 <section class="hero">
@@ -802,7 +846,7 @@
   <div class="hero-content">
     <p class="hero-eyebrow">Hospitality Content · Photography &&nbsp;Video</p>
     <h1 class="hero-headline">The story<br>your property<br><em>hasn't told&nbsp;yet.</em></h1>
-    <p class="hero-sub">Professional photo and video content for boutique hotels and hospitality brands, in exchange for a complimentary&nbsp;stay.</p>
+    <p class="hero-sub">Photo and short-form video for boutique hotels and hospitality brands, made to move people from scrolling to&nbsp;booking.</p>
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
       See the SunStar Alaska case study
@@ -817,7 +861,7 @@
     <h2 class="intro-headline">Content that sells the <em>feeling</em> of being&nbsp;there.</h2>
   </div>
   <div class="intro-body">
-    <p>Most hospitality photography fills rooms. Mine makes people book them. The difference is attention to what I call <strong>evidence of life</strong> — the details that tell a story before a guest even arrives. The light on the linen. The cup at the window. The texture of a&nbsp;place.</p>
+    <p>Most hospitality photography fills rooms. Mine makes people book them. The difference is attention to what I call <strong>evidence of life</strong>: the details that tell a story before a guest even arrives. The light on the linen. The cup at the window. The texture of a&nbsp;place.</p>
     <p>My background is in portrait photography, which means I'm trained to find the unrehearsed moment: the image that doesn't look like it was staged, because it wasn't. I bring that instinct to interiors, architecture, and the atmosphere that defines a&nbsp;property.</p>
     <p>The result is content that performs: on your website, your OTA listings, your social channels, and in the memory of anyone who sees&nbsp;it.</p>
   </div>
@@ -828,7 +872,7 @@
   <div class="portfolio-intro section-wrap">
     <div class="section-header">
       <span class="section-label">Case study</span>
-      <h2 class="section-title">SunStar Alaska · Hotel Content · Autumn 2026 (most&nbsp;recent)</h2>
+      <h2 class="section-title">SunStar Alaska · Hotel Content · Anchorage,&nbsp;AK</h2>
     </div>
     <p class="portfolio-note">A real stay, shot as a guest. Hover each image to see how I'd caption it for the&nbsp;brand.</p>
   </div>
@@ -892,7 +936,7 @@
   </div>
 
   <div class="casestudy-docs">
-    <a class="doc-card" href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener">
+    <a class="doc-card" href="assets/case_studies/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener">
       <div>
         <div class="doc-tag">Case study · PDF</div>
         <div class="doc-title">Sunstar <em>Alaska.</em></div>
@@ -911,8 +955,159 @@
   </div>
 </section>
 
+<!-- CASE STUDY: HOTEL MCCOY -->
+<section class="portfolio-section more-work" id="hotel-mccoy">
+  <div class="portfolio-intro section-wrap">
+    <div class="section-header">
+      <span class="section-label">Case study</span>
+      <h2 class="section-title">Hotel McCoy · Hotel Content · Tucson,&nbsp;AZ</h2>
+    </div>
+    <p class="portfolio-note">Art murals, retro neon, an arcade, and a courtyard under string lights. Every reel ends on a <span class="cta-accent">Call To Action</span>, from the link in bio to a direct-booking offer. Hover each image to see how I'd caption it for the&nbsp;brand.</p>
+  </div>
+  <div class="reel-cards">
+    <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted loop playsinline preload="none" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Ever fallen asleep inside a&nbsp;painting?</div><div class="reel-cta">Ends on · hotelmccoy.com</div></div></div>
+    <div class="reel-card"><video src="assets/vid/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.mp4" poster="assets/img/posters/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.jpg" muted loop playsinline preload="none" aria-label="A walking tour of the murals and art around Hotel McCoy"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Why is this dog holding a hot&nbsp;dog?</div><div class="reel-cta">Ends on · Book a room</div></div></div>
+    <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted loop playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Pinball, the pool, and two drinks on the&nbsp;house</div><div class="reel-cta">Ends on · Book direct for a welcome drink</div></div></div>
+  </div>
+  <div class="grid grid-repeat">
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.avif 1600w" sizes="(max-width: 900px) 88vw, 695px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.jpg" alt="The lit Hotel McCoy sign beside saguaros and a rainbow-painted arch at night" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.jpg 1600w" sizes="(max-width: 900px) 88vw, 695px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Arrival · Night</span>
+        <p class="overlay-caption">"Pull in after dark and the sign does the&nbsp;welcoming."</p>
+        <span class="overlay-type">Hero image · Web &amp; OTA</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.avif 1066w" sizes="(max-width: 900px) 43vw, 493px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.jpg" alt="A black-and-white desert mural of two skeletons on a scooter beside a row of patio chairs, the Hotel McCoy sign lit on the skyline" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.jpg 1066w" sizes="(max-width: 900px) 43vw, 493px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Art · After Dark</span>
+        <p class="overlay-caption">"Every wall has something on it, even the ones you pass at&nbsp;midnight."</p>
+        <span class="overlay-type">Vertical · Reels &amp; Stories</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.avif 1600w" sizes="(max-width: 900px) 43vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.jpg" alt="Red retro chairs and a small table outside a red door, a neon sign glowing in the window" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.jpg 1600w" sizes="(max-width: 900px) 43vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Rooms · The Patio</span>
+        <p class="overlay-caption">"Two red chairs outside the door, saved for whoever wakes up&nbsp;first."</p>
+        <span class="overlay-type">Lifestyle · Social</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.avif 1600w" sizes="(max-width: 900px) 88vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.jpg" alt="A lobby with a leather sofa, framed art, terrazzo floors, and a claw machine" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.jpg 1600w" sizes="(max-width: 900px) 88vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Lobby · Details</span>
+        <p class="overlay-caption">"A claw machine in the lobby. Of course you're going to try&nbsp;it."</p>
+        <span class="overlay-type">Brand texture · Stories &amp; ads</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.avif 1600w" sizes="(max-width: 900px) 43vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.jpg" alt="A game room with pinball machines, patterned wallpaper, and a small bistro table" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.jpg 1600w" sizes="(max-width: 900px) 43vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Arcade · Pinball</span>
+        <p class="overlay-caption">"Pinball, patterned wallpaper, and one more game before&nbsp;bed."</p>
+        <span class="overlay-type">Amenity feature · OTA</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.avif 1066w" sizes="(max-width: 900px) 43vw, 493px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.jpg" alt="A neon Arcade sign glowing in a dark doorway, with a desert sunrise mural beyond" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.jpg 1066w" sizes="(max-width: 900px) 43vw, 493px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Retro Neon · The Arcade</span>
+        <p class="overlay-caption">"Find the neon sign, and the arcade is right behind&nbsp;it."</p>
+        <span class="overlay-type">Vertical · Reels cover</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.avif 1600w" sizes="(max-width: 900px) 88vw, 695px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.jpg" alt="A courtyard at night under string lights, with a ping pong table, patterned cushions, and a mural of a woman in red" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.jpg 1600w" sizes="(max-width: 900px) 88vw, 695px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Courtyard · String Lights</span>
+        <p class="overlay-caption">"String lights, a ping pong table, and nobody in a hurry to go to&nbsp;bed."</p>
+        <span class="overlay-type">Feature shot · OTA &amp; homepage</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.avif 1600w" sizes="(max-width: 900px) 88vw, 695px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.jpg" alt="Bicycles parked under a painted arch beside a Travel for All mural on a sunny afternoon" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.jpg 1600w" sizes="(max-width: 900px) 88vw, 695px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Exterior · Daylight</span>
+        <p class="overlay-caption">"Bikes out front, and a mural that says Travel for&nbsp;All."</p>
+        <span class="overlay-type">Hero · Google listing &amp; press</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.avif 1066w" sizes="(max-width: 900px) 43vw, 493px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.jpg" alt="An outdoor walkway past guest rooms, with folding bistro chairs and a painted portrait on the wall" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.jpg 1066w" sizes="(max-width: 900px) 43vw, 493px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Rooms · The Walkway</span>
+        <p class="overlay-caption">"Even the walk to your room comes with a&nbsp;portrait."</p>
+        <span class="overlay-type">Vertical · Reels &amp; Stories</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.avif 1600w" sizes="(max-width: 900px) 43vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.jpg" alt="A fitness room with dumbbells and machines under a tall arched window" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.jpg 1600w" sizes="(max-width: 900px) 43vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Amenity · Fitness</span>
+        <p class="overlay-caption">"Morning light through the arch, for anyone keeping their routine on the&nbsp;road."</p>
+        <span class="overlay-type">Amenity feature · OTA</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.avif 1600w" sizes="(max-width: 900px) 88vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.jpg" alt="A coffee and drinks counter with mid-century starburst art and glass-front fridges" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.jpg 1600w" sizes="(max-width: 900px) 88vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Lobby · Coffee</span>
+        <p class="overlay-caption">"Coffee first. Everything else can&nbsp;wait."</p>
+        <span class="overlay-type">Lifestyle · Social</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.avif 1600w" sizes="(max-width: 900px) 43vw, 392px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.jpg" alt="A long mural of a dog carrying a Sonoran hot dog across a desert scene, painted along the side of the hotel" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.jpg 1600w" sizes="(max-width: 900px) 43vw, 392px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Art · Murals</span>
+        <p class="overlay-caption">"Tucson is famous for Sonoran hot dogs. The murals know&nbsp;it."</p>
+        <span class="overlay-type">Destination content · Blog &amp; social</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.avif 1600w" sizes="(max-width: 900px) 43vw, 493px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.jpg" alt="A lobby bar with chalkboard menus for local beer on draft, coffee urns, and mid-century wall art" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.jpg 1600w" sizes="(max-width: 900px) 43vw, 493px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Lobby Bar · Local Beer</span>
+        <p class="overlay-caption">"Local beer on draft and grilled cheese on the menu. Dinner is&nbsp;handled."</p>
+        <span class="overlay-type">Overhead · Website &amp; Instagram</span>
+      </div>
+    </div>
+    <div class="grid-item">
+      <div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.avif 1600w" sizes="(max-width: 900px) 88vw, 695px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.jpg" alt="A lawn under string lights with a ping pong table and an oversized four-in-a-row game" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.jpg 1600w" sizes="(max-width: 900px) 88vw, 695px"></picture></div>
+      <div class="grid-overlay">
+        <span class="overlay-tag">Courtyard · Games</span>
+        <p class="overlay-caption">"Game night, outdoors, under the&nbsp;lights."</p>
+        <span class="overlay-type">Amenity feature · OTA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="casestudy-docs">
+    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tucson_hotel_case_study.pdf -->
+    <a class="doc-card" href="assets/pdfs/sharlena_travels_tucson_hotel_case_study.pdf" target="_blank" rel="noopener">
+      <div>
+        <div class="doc-tag">Hotel case study · PDF</div>
+        <div class="doc-title">Hotel <em>McCoy.</em></div>
+        <div class="doc-body">Murals, retro neon, the arcade, and the courtyard after dark, with each reel and the booking step it ends on.</div>
+      </div>
+      <span class="doc-link">Download the case study →</span>
+    </a>
+    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tucson_tour_case_study.pdf -->
+    <a class="doc-card" href="assets/pdfs/sharlena_travels_tucson_tour_case_study.pdf" target="_blank" rel="noopener">
+      <div>
+        <div class="doc-tag">Tour &amp; excursion case study · PDF</div>
+        <div class="doc-title">Trail Dust <em>&amp;</em> Flandrau.</div>
+        <div class="doc-body">A sunset jeep tour and an afternoon at the planetarium, with each reel and the booking or ticket step it ends on.</div>
+      </div>
+      <span class="doc-link">Download the case study →</span>
+    </a>
+  </div>
+</section>
+
 <!-- MORE WORK -->
-<section class="portfolio-section more-work">
+<section class="portfolio-section">
   <div class="portfolio-intro section-wrap">
     <div class="section-header">
       <span class="section-label">More work</span>
@@ -997,7 +1192,7 @@
     <div class="deliverable-item">
       <div class="deliverable-num">2</div>
       <div class="deliverable-title">Short-Form Videos</div>
-      <div class="deliverable-body">30-90 second atmospheric walkthroughs, ready for Instagram Reels, your website, or OTA video features. Warm, unhurried, cinematic.</div>
+      <div class="deliverable-body">30 to 90 second atmospheric walkthroughs, ready for Instagram Reels, your website, or OTA video features. Each one ends on a clear next step: where to book.</div>
     </div>
     <div class="deliverable-item">
       <div class="deliverable-num">2</div>
@@ -1033,7 +1228,7 @@
       <div class="step">
         <div class="step-num">02</div>
         <div class="step-title">We Agree</div>
-        <div class="step-body">We confirm the deliverables, dates, and access needed in a simple one-page agreement. A complimentary stay in exchange for a full content package.</div>
+        <div class="step-body">We confirm deliverables, dates, rates, and access in a simple one-page agreement, so you know exactly what you're getting.</div>
       </div>
       <div class="step">
         <div class="step-num">03</div>
@@ -1065,7 +1260,7 @@
       <div class="about-body">
         <p>My training is in portrait photography, which means my eye is trained to find the moment, not manufacture it. I've spent years learning how to make a subject look the way they actually feel at their best. I apply that same instinct to&nbsp;spaces.</p>
         <p>I shoot with <strong>DSLR and mobile</strong> to give you both high-resolution hero images and native-feeling social content. I edit in Darkroom and deliver consistent, warm, natural-light images that make people feel&nbsp;something.</p>
-        <p>The partnership model is simple: I experience your property as a guest, document it as a photographer, and deliver a library of content that would cost thousands to commission commercially. You get the content. I get the&nbsp;experience.</p>
+        <p>The partnership model is simple: I experience your property as a guest, document it as a photographer, and deliver content built to get people booking. Every video ends on a clear next step for the viewer, whether that's your booking page, a ticket link, or a direct-booking&nbsp;offer.</p>
       </div>
       <div class="about-tags">
         <span class="about-tag">DSLR Photography</span>
@@ -1091,24 +1286,48 @@
       </svg>
     </a>
     <p class="cta-note">No commitment. No sales pitch. Just a&nbsp;conversation.</p>
-    <a href="assets/pdfs/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">SunStar Alaska case study ↓</a>
+    <a href="assets/case_studies/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">SunStar Alaska case study ↓</a>
     &nbsp;&nbsp;
-    <a href="assets/pdfs/Sharlena_Luyen_Example_Brand_Guidelines_v1.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">Brand guidelines ↓</a>
+    <a href="assets/pdfs/Sharlena_Travels_Brand_Content_Guidelines_v2.pdf" target="_blank" rel="noopener" class="cta-guidelines-link">Brand guidelines ↓</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <span class="name">Sharlena Luyen</span>
-  <a href="#book" class="email js-email" data-u="em" data-d="moc.slevartanelrahs">me [at] sharlenatravels [dot] com</a>
+  <div class="ft-name">Sharlena Travels</div>
+  <div class="rule"></div>
+  <a class="ft-mail js-email" href="#book" data-u="em" data-d="moc.slevartanelrahs"><span>me [at] sharlenatravels [dot] com</span></a>
+  <div class="ft-links">
+    <a href="/#work">Portfolio</a>
+    <a href="/#services">Services</a>
+    <a href="/hotel">Hotels</a>
+    <a href="/destination">Destinations</a>
+    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
+    <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener">Hotel portfolio</a>
+    <a href="assets/pdfs/sharlena_travels_tour_portfolio.pdf" target="_blank" rel="noopener">Tour portfolio</a>
+  </div>
+  <small>&copy; <span id="year"></span> DodoBumBum LLC · Photography · Short-form video</small>
 </footer>
 
 <script>
-  // Sticky nav behavior
-  const byline = document.getElementById('byline');
-  window.addEventListener('scroll', () => {
-    byline.classList.toggle('scrolled', window.scrollY > 80);
-  });
+  // Header: cream once scrolled; the section nav marks the section in view
+  (() => {
+    const header = document.getElementById('nav');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const links = [...header.querySelectorAll('.secnav a[href^="#"]')];
+    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (targets.length) {
+      const spy = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      targets.forEach(t => spy.observe(t));
+    }
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('.deliverable-item, .step, .intro > *, .about-inner > *');
@@ -1207,6 +1426,48 @@
     a.href = 'mai' + 'lto:' + addr;
     a.textContent = addr;
   });
+</script>
+<script>
+  // Videos: play muted while on screen. Click anywhere on a video to play it with sound,
+  // turn the sound on, or pause it. Only one video plays with sound at a time.
+  (() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vids = [...document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video')];
+    const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { if (!v.dataset.userPaused && !reduce) v.play().catch(() => {}); }
+      else { v.pause(); v.muted = true; }
+    }), { threshold: 0.5 });
+    vids.forEach(v => {
+      const box = v.parentElement;
+      box.classList.add('vid');
+      let btn = box.querySelector('.reel-toggle');
+      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'reel-toggle'; box.appendChild(btn); }
+      const icon = document.createElement('span');
+      icon.className = 'vid-play'; icon.setAttribute('aria-hidden', 'true');
+      box.appendChild(icon);
+      const sync = () => {
+        const state = v.paused ? 'paused' : v.muted ? 'muted' : 'playing';
+        box.dataset.state = state;
+        btn.textContent = { paused: 'Play', muted: 'Unmute', playing: 'Pause' }[state];
+        btn.setAttribute('aria-label', { paused: 'Play video with sound', muted: 'Turn sound on', playing: 'Pause video' }[state]);
+      };
+      ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
+      sync();
+      box.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        if (v.paused || v.muted) {
+          vids.forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.pause(); o.dataset.userPaused = '1'; } });
+          delete v.dataset.userPaused;
+          v.muted = false;
+          v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+        } else {
+          v.dataset.userPaused = '1';
+          v.pause();
+        }
+      });
+      io.observe(v);
+    });
+  })();
 </script>
 <script src="assets/js/runt.js" defer></script>
 </body>
