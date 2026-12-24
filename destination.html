@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/img/excursions/Anchorage_AK_wetlands-boardwalk.avif" type="image/avif" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -24,6 +24,7 @@
     --sand:    #F5EFE6;
     --cream:   #FAF6F1;
     --forest:  #1C2B1E;
+    --forest-2:color-mix(in srgb, var(--forest) 95%, var(--cream));
     --sage:    #8FA98C;
     --rose:    #C9937A;
     --rose-lt: #E8C4B1;
@@ -96,7 +97,7 @@
   .byline-cta-sub {
     font-size: 8px;
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.18em;
     opacity: 0.7;
     margin-top: 2px;
   }
@@ -595,7 +596,7 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    background: var(--forest);
+    background: var(--rose);
     color: var(--cream);
     text-decoration: none;
     font-size: 12px;
@@ -612,7 +613,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--rose);
+    background: var(--forest);
     transform: translateX(-100%);
     transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
   }
