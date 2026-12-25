@@ -491,6 +491,7 @@
   /* ── VIDEO: click anywhere on a video to play it ── */
   .vid { position: relative; cursor: pointer; }
   .vid .reel-toggle { position: absolute; top: 14px; right: 14px; z-index: 3; }
+  .vid .vid-speed { right: auto; left: 14px; letter-spacing: 0.08em; text-transform: none; }
   .vid-play {
     position: absolute; top: 50%; left: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px;
     border-radius: 50%; border: 1px solid rgba(250,246,241,0.75); background: rgba(28,43,30,0.45);
@@ -527,6 +528,33 @@
   .quote-card figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(28,43,30,0.12); }
   .quote-name { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); }
   .quote-role { font-size: 12.5px; color: var(--muted); }
+  /* Featured video testimonial: video on the left, all three quotes beside it.
+     Sized to the screen height so the whole section fits on a desktop screen. */
+  .testimonials:has(.quote-feature) { padding-block: clamp(48px, 7vh, 96px); }
+  .testimonials:has(.quote-feature) .center h2 { margin-bottom: 0; }
+  .quote-feature {
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(14px, 1.6vw, 20px);
+    margin-top: clamp(24px, 3.5vh, 44px);
+  }
+  .quote-video {
+    position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--forest);
+    height: clamp(400px, calc(100vh - 300px), 620px);
+  }
+  .quote-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .quote-stack { display: grid; grid-template-rows: auto 1fr; gap: clamp(14px, 1.6vw, 20px); min-width: 0; }
+  .quote-stack .quote-grid { margin-top: 0; gap: clamp(14px, 1.6vw, 20px); grid-template-columns: 1fr 1fr; }
+  .quote-stack .quote-card { gap: 18px; padding: clamp(22px, 2.2vw, 32px); }
+  .quote-stack .quote-card::before { font-size: 72px; top: 2px; right: 18px; }
+  .quote-stack .quote-card blockquote p { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; }
+  .quote-stack > .quote-card blockquote p { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.4; }
+  .quote-stack .quote-card figcaption { padding-top: 12px; }
+  @media (max-width: 1000px) {
+    .quote-feature { grid-template-columns: 1fr; }
+    .quote-video { height: auto; width: 100%; max-width: 360px; margin: 0 auto; }
+  }
+  @media (max-width: 700px) {
+    .quote-stack .quote-grid { grid-template-columns: 1fr; }
+  }
 
   /* ── CONTACT ── */
   .contact { padding: clamp(90px, 11vw, 140px) var(--pad); background: var(--cream); }
@@ -618,7 +646,7 @@
     <a href="#top" class="byline-name">Sharlena Travels</a>
     <div class="byline-actions">
       <a href="assets/case_studies/tucson_az_destination_case_study.pdf" target="_blank" rel="noopener" class="byline-cta">Case Study<span class="byline-cta-sub">download</span></a>
-      <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener" class="byline-cta">Portfolio<span class="byline-cta-sub">download</span></a>
+      <a href="assets/pdfs/sharlena_travels_hotel_portfolio.pdf" target="_blank" rel="noopener" class="byline-cta">Portfolio<span class="byline-cta-sub">download</span></a>
       <a href="https://calendly.com/sharlena/personal-meeting" target="_blank" rel="noopener" class="byline-cta">Book a Call</a>
     </div>
   </nav>
@@ -657,9 +685,9 @@
   <div class="featured-inner">
     <div class="phone">
       <div class="phone-track">
-        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted loop playsinline preload="metadata" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video></div>
-        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted loop playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video></div>
-        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted loop playsinline preload="none" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video></div>
+        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted playsinline preload="metadata" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video></div>
+        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video></div>
+        <div class="phone-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video></div>
       </div>
       <button class="phone-arrow phone-prev" type="button" aria-label="Previous">‹</button>
       <button class="phone-arrow phone-next" type="button" aria-label="Next">›</button>
@@ -668,10 +696,10 @@
     </div>
     <div class="featured-text">
       <p class="eyebrow">Featured · Tucson,&nbsp;AZ</p>
-      <p class="featured-sub">Hotel · Jeep tour · Planetarium</p>
+      <p class="featured-sub">Planetarium · Jeep tour · Hotel</p>
       <h2 class="display">Tucson, <em>Arizona</em></h2>
       <div class="rule"></div>
-      <div class="body-copy"><p>One trip, three partners: a stay at Hotel McCoy, a sunset jeep tour with Trail Dust, and an afternoon at Flandrau Planetarium. Each reel opens on a hook and closes on where to book: a room, a seat in the jeep, a ticket to the&nbsp;stars.</p></div>
+      <div class="body-copy"><p>One trip, three partners: an afternoon at Flandrau Planetarium, a sunset jeep tour with Trail Dust, and a stay at Hotel McCoy. Each reel opens on a hook and closes on where to book: a ticket to the stars, a seat in the jeep, a&nbsp;room.</p></div>
       <a class="text-link" href="assets/case_studies/tucson_az_destination_case_study.pdf" target="_blank" rel="noopener">Read the case study</a>
     </div>
   </div>
@@ -784,7 +812,7 @@
     video to assets/vid/ (and a poster frame to assets/img/posters/) and use:
 
     <div class="reel-card">
-      <video src="assets/vid/YOUR-FILE.mp4" muted loop playsinline preload="metadata" aria-label="Describe the reel"></video>
+      <video src="assets/vid/YOUR-FILE.mp4" muted playsinline preload="metadata" aria-label="Describe the reel"></video>
       <button class="reel-toggle" type="button" aria-label="Play video">Play</button>
       <div class="reel-cap"><div class="reel-loc">Place</div><div class="reel-title">Title</div></div>
     </div>
@@ -817,9 +845,9 @@
   <div class="panel" id="panel-properties" role="tabpanel" aria-labelledby="tab-properties" tabindex="0" hidden>
     <div class="pf-grid">
       <div class="reel-cards">
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted loop playsinline preload="none" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Ever fallen asleep inside a&nbsp;painting?</div><div class="reel-cta">Ends on · hotelmccoy.com</div></div></div>
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.mp4" poster="assets/img/posters/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.jpg" muted loop playsinline preload="none" aria-label="A walking tour of the murals and art around Hotel McCoy"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Why is this dog holding a hot&nbsp;dog?</div><div class="reel-cta">Ends on · Book a room</div></div></div>
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted loop playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Pinball, the pool, and two drinks on the&nbsp;house</div><div class="reel-cta">Ends on · Book direct for a welcome drink</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted playsinline preload="none" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Ever fallen asleep inside a&nbsp;painting?</div><div class="reel-cta">Ends on · hotelmccoy.com</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.mp4" poster="assets/img/posters/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.jpg" muted playsinline preload="none" aria-label="A walking tour of the murals and art around Hotel McCoy"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Why is this dog holding a hot&nbsp;dog?</div><div class="reel-cta">Ends on · Book a room</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Hotel McCoy · Tucson, AZ</div><div class="reel-title">Pinball, the pool, and two drinks on the&nbsp;house</div><div class="reel-cta">Ends on · Book direct for a welcome drink</div></div></div>
       </div>
       <div class="pf-side">
         <p class="eyebrow">Case studies &amp; downloads</p>
@@ -828,7 +856,7 @@
           <li><a class="pf-doc" href="assets/pdfs/sharlena_travels_tucson_hotel_case_study.pdf" target="_blank" rel="noopener"><span class="pf-tag">Hotel case study · Tucson</span><span class="pf-title">Hotel <em>McCoy</em></span><span class="pf-arrow" aria-hidden="true">→</span></a></li>
           <li><a class="pf-doc" href="assets/case_studies/sharlena_luyen_sunstar_alaska_case_study.pdf" target="_blank" rel="noopener"><span class="pf-tag">Hotel case study · Anchorage</span><span class="pf-title">SunStar <em>Alaska</em></span><span class="pf-arrow" aria-hidden="true">→</span></a></li>
           <li><a class="pf-doc" href="assets/pdfs/sharlena_luyen_sunstar_trifold.pdf" target="_blank" rel="noopener"><span class="pf-tag">Print piece · Anchorage</span><span class="pf-title">The SunStar <em>trifold</em></span><span class="pf-arrow" aria-hidden="true">→</span></a></li>
-          <li><a class="pf-doc" href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener"><span class="pf-tag">Hotel portfolio · PDF</span><span class="pf-title">Every stay, <em>together</em></span><span class="pf-arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="pf-doc" href="assets/pdfs/sharlena_travels_hotel_portfolio.pdf" target="_blank" rel="noopener"><span class="pf-tag">Hotel portfolio · PDF</span><span class="pf-title">Every stay, <em>together</em></span><span class="pf-arrow" aria-hidden="true">→</span></a></li>
         </ul>
         <a class="text-link" href="/hotel">See all hotel work&nbsp;→</a>
       </div>
@@ -839,9 +867,9 @@
   <div class="panel" id="panel-experiences" role="tabpanel" aria-labelledby="tab-experiences" tabindex="0" hidden>
     <div class="pf-grid">
       <div class="reel-cards">
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted loop playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Trail Dust Tours · Tucson, AZ</div><div class="reel-title">Nine cacti, one heirloom arrowhead, and a wild&nbsp;cow</div><div class="reel-cta">Ends on · Book the tour</div></div></div>
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted loop playsinline preload="none" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Flandrau Planetarium · Tucson, AZ</div><div class="reel-title">Race sharks, then fall into a black&nbsp;hole</div><div class="reel-cta">Ends on · Get tickets</div></div></div>
-        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.jpg" muted loop playsinline preload="none" aria-label="A tour guide introducing a king snake to guests in the desert"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Trail Dust Tours · Tucson, AZ</div><div class="reel-title">He keeps a king snake in the&nbsp;cooler</div><div class="reel-cta">Ends on · Make a reservation</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Trail Dust Tours · Tucson, AZ</div><div class="reel-title">Nine cacti, one heirloom arrowhead, and a wild&nbsp;cow</div><div class="reel-cta">Ends on · Book the tour</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted playsinline preload="none" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Flandrau Planetarium · Tucson, AZ</div><div class="reel-title">Race sharks, then fall into a black&nbsp;hole</div><div class="reel-cta">Ends on · Get tickets</div></div></div>
+        <div class="reel-card"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.jpg" muted playsinline preload="none" aria-label="A tour guide introducing a king snake to guests in the desert"></video><button class="reel-toggle" type="button" aria-label="Play video">Play</button><div class="reel-cap"><div class="reel-loc">Trail Dust Tours · Tucson, AZ</div><div class="reel-title">He keeps a king snake in the&nbsp;cooler</div><div class="reel-cta">Ends on · Make a reservation</div></div></div>
       </div>
       <div class="pf-side">
         <p class="eyebrow">Case studies &amp; downloads</p>
@@ -905,14 +933,14 @@
     <div class="svc-row">
       <div class="svc-media svc-media--video">
         <div class="svc-track">
-          <!-- To add a reel: <div class="svc-slide"><video src="assets/vid/YOUR-FILE.mp4" poster="assets/img/posters/YOUR-FILE.jpg" muted loop playsinline preload="none" aria-label="Describe the reel"></video></div> -->
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted loop playsinline preload="none" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted loop playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted loop playsinline preload="none" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted loop playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.jpg" muted loop playsinline preload="none" aria-label="A tour guide introducing a king snake to guests in the desert"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.mp4" poster="assets/img/posters/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.jpg" muted loop playsinline preload="none" aria-label="A walking tour of the murals and art around Hotel McCoy"></video></div>
-          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Space_Time_Explanation.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Space_Time_Explanation.jpg" muted loop playsinline preload="none" aria-label="A Flandrau educator showing how gravity bends space time on a stretched sheet"></video></div>
+          <!-- To add a reel: <div class="svc-slide"><video src="assets/vid/YOUR-FILE.mp4" poster="assets/img/posters/YOUR-FILE.jpg" muted playsinline preload="none" aria-label="Describe the reel"></video></div> -->
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_Sleep_Art_Short.jpg" muted playsinline preload="none" aria-label="A short reel moving through the Hotel McCoy murals to a bed under a mural"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Expectations.jpg" muted playsinline preload="none" aria-label="Highlights of a sunset jeep tour: a snake, cactus tastings, and an heirloom arrowhead"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Date_Idea.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Date_Idea.jpg" muted playsinline preload="none" aria-label="A date at Flandrau Planetarium: an infrared mirror, live roaches, shark racing, and the dome"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.mp4" poster="assets/img/posters/Tucson_AZ_v2_Hotel_McCoy_DITL_Long.jpg" muted playsinline preload="none" aria-label="A day at Hotel McCoy, from the pool to the arcade to the room"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.mp4" poster="assets/img/posters/Tucson_AZ_v2_Trail_Dust_Tours_Snake_education.jpg" muted playsinline preload="none" aria-label="A tour guide introducing a king snake to guests in the desert"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.mp4" poster="assets/img/posters/Tucson_AZ_Hotel_McCoy_Art_Crawl_long.jpg" muted playsinline preload="none" aria-label="A walking tour of the murals and art around Hotel McCoy"></video></div>
+          <div class="svc-slide"><video src="assets/vid/Tucson_AZ_v2_Flandrau_Space_Time_Explanation.mp4" poster="assets/img/posters/Tucson_AZ_v2_Flandrau_Space_Time_Explanation.jpg" muted playsinline preload="none" aria-label="A Flandrau educator showing how gravity bends space time on a stretched sheet"></video></div>
         </div>
         <div class="svc-badge">Video</div>
         <div class="svc-ctrl"><div class="svc-count"></div><div class="svc-bar"><i></i></div><button class="svc-arrow" data-dir="-1" aria-label="Previous video">←</button><button class="svc-arrow" data-dir="1" aria-label="Next video">→</button></div>
@@ -973,7 +1001,8 @@
 </div>
 
 <!-- TESTIMONIALS
-  Three cards. To add or remove one, copy or delete a <figure class="quote-card"> block.
+  Sondra's video sits on the left (.quote-video); her quote and the other cards stack beside it (.quote-stack).
+  To add or remove a card, copy or delete a <figure class="quote-card"> block.
   Use only real quotes, with the person's permission to publish their name and role.
   Full text of each testimonial: assets/testimonials/testimonials.txt
 -->
@@ -984,20 +1013,25 @@
       <div class="rule"></div>
       <h2 class="display">What Partners <em>Say</em></h2>
     </div>
-    <div class="quote-grid">
-      <!-- Excerpted verbatim from assets/testimonials/testimonials.txt -->
-      <figure class="quote-card">
-        <blockquote><p>We’re pleased with how the photos and videos turned out. We’re very happy with how everything turned out. Thanks again for your work and for partnering with&nbsp;us!</p></blockquote>
-        <figcaption><span class="quote-name">Quinton</span><span class="quote-role">Owner · Hotel McCoy, Tucson</span></figcaption>
-      </figure>
-      <figure class="quote-card">
-        <blockquote><p>I especially love the shots of the Jeeps in the golden hour light and the candid photos of Andy. You really captured the personality of our tours, and I can already see several of these making their way onto our&nbsp;website.</p></blockquote>
-        <figcaption><span class="quote-name">Nick</span><span class="quote-role">Owner · Trail Dust Tours, Tucson</span></figcaption>
-      </figure>
-      <figure class="quote-card">
-        <blockquote><p>I chose Sharlena because she came in with a fully executable plan… She was very creative. She was really fun to work with… She communicated with me throughout the full process, which I fully&nbsp;appreciated.</p></blockquote>
-        <figcaption><span class="quote-name">Sondra</span><span class="quote-role">Owner · SunStar Alaska Bed &amp; Breakfast, Anchorage</span></figcaption>
-      </figure>
+    <!-- Quotes excerpted verbatim from assets/testimonials/testimonials.txt -->
+    <div class="quote-feature">
+      <div class="quote-video"><video src="assets/testimonials/Testimonial_Sondra.mp4" poster="assets/img/posters/Testimonial_Sondra.jpg" muted playsinline preload="none" aria-label="Video testimonial: Sondra, owner of SunStar Alaska Bed and Breakfast, talks about working with Sharlena (captioned)"></video></div>
+      <div class="quote-stack">
+        <figure class="quote-card">
+          <blockquote><p>I chose Sharlena because she came in with a fully executable plan… She was very creative. She was really fun to work with… She communicated with me throughout the full process, which I fully&nbsp;appreciated.</p></blockquote>
+          <figcaption><span class="quote-name">Sondra</span><span class="quote-role">Owner · SunStar Alaska Bed &amp; Breakfast, Anchorage</span></figcaption>
+        </figure>
+        <div class="quote-grid">
+          <figure class="quote-card">
+            <blockquote><p>We’re pleased with how the photos and videos turned out. We’re very happy with how everything turned out. Thanks again for your work and for partnering with&nbsp;us!</p></blockquote>
+            <figcaption><span class="quote-name">Quinton</span><span class="quote-role">Owner · Hotel McCoy, Tucson</span></figcaption>
+          </figure>
+          <figure class="quote-card">
+            <blockquote><p>I especially love the shots of the Jeeps in the golden hour light and the candid photos of Andy. You really captured the personality of our tours, and I can already see several of these making their way onto our&nbsp;website.</p></blockquote>
+            <figcaption><span class="quote-name">Nick</span><span class="quote-role">Owner · Trail Dust Tours, Tucson</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1031,7 +1065,7 @@
     <a href="/hotel">Hotels</a>
     <a href="/destination">Destinations</a>
     <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
-    <a href="assets/pdfs/sharlena_luyen_hotel_portfolio_2026.pdf" target="_blank" rel="noopener">Hotel portfolio</a>
+    <a href="assets/pdfs/sharlena_travels_hotel_portfolio.pdf" target="_blank" rel="noopener">Hotel portfolio</a>
     <a href="assets/pdfs/sharlena_travels_tour_portfolio.pdf" target="_blank" rel="noopener">Tour portfolio</a>
   </div>
   <small>&copy; <span id="year"></span> DodoBumBum LLC · Photography · Short-form video</small>
@@ -1121,7 +1155,7 @@
   // turn the sound on, or pause it. Only one video plays with sound at a time.
   (() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vids = [...document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video')];
+    const vids = [...document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video, .quote-video video')];
     const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) { if (!v.dataset.userPaused && !reduce) v.play().catch(() => {}); }
       else { v.pause(); v.muted = true; }
@@ -1131,6 +1165,21 @@
       box.classList.add('vid');
       let btn = box.querySelector('.reel-toggle');
       if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'reel-toggle'; box.appendChild(btn); }
+      // Speed button: cycles 1x → 1.5x → 2x
+      const speeds = [1, 1.5, 2];
+      const speed = document.createElement('button');
+      speed.type = 'button'; speed.className = 'reel-toggle vid-speed';
+      const setSpeed = r => {
+        v.playbackRate = v.defaultPlaybackRate = r;
+        speed.textContent = r + 'x';
+        speed.setAttribute('aria-label', 'Playback speed ' + r + 'x. Change speed');
+      };
+      setSpeed(1);
+      speed.addEventListener('click', e => {
+        e.stopPropagation();
+        setSpeed(speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length] || 1);
+      });
+      box.appendChild(speed);
       const icon = document.createElement('span');
       icon.className = 'vid-play'; icon.setAttribute('aria-hidden', 'true');
       box.appendChild(icon);
@@ -1141,6 +1190,8 @@
         btn.setAttribute('aria-label', { paused: 'Play video with sound', muted: 'Turn sound on', playing: 'Pause video' }[state]);
       };
       ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
+      // Reels play once: don't restart on scroll-back after they finish (click to replay).
+      if (!v.loop) v.addEventListener('ended', () => { v.dataset.userPaused = '1'; });
       sync();
       box.addEventListener('click', e => {
         if (e.target.closest('a')) return;
