@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/img/excursions/Anchorage_AK_wetlands-boardwalk.avif" type="image/avif" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -30,7 +30,6 @@
     --rose-lt: #E8C4B1;
     --muted:   #6B7B6D;
     --ink:     #2A2A2A;
-    --forest-2:color-mix(in srgb, var(--forest) 95%, var(--cream));
   }
   /* Responsive images: <picture> wrappers don't affect layout; width/height attrs only set the aspect ratio */
   picture { display: contents; }
@@ -39,7 +38,6 @@
   /* Runt rule: no single word alone on a last line */
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, blockquote, figcaption { text-wrap: pretty; }
-
 
   html { scroll-behavior: smooth; scroll-padding-top: 120px; }
 
@@ -272,7 +270,6 @@
     padding: 100px 48px;
     background: var(--forest);
   }
-  .exchange-section .section-label { color: var(--sage); }
   .exchange-section .section-title { color: var(--cream); }
   .exchange-section .section-header { border-color: rgba(250,246,241,0.1); }
   .exchange-grid {
@@ -818,7 +815,6 @@
 
   /* ── VIDEO: click anywhere on a video to play it ── */
   .vid { position: relative; cursor: pointer; }
-  .vid .reel-toggle { position: absolute; top: 14px; right: 14px; z-index: 3; }
   .vid .vid-speed { right: auto; left: 14px; letter-spacing: 0.08em; text-transform: none; }
   .vid-play {
     position: absolute; top: 50%; left: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px;
@@ -834,7 +830,7 @@
   .vid:hover .vid-play { transform: scale(1.06); }
 
   /* LIGHTBOX */
-  .shot, .grid-item, .photo, .plusone-photo { cursor: pointer; }
+  .plusone-photo { cursor: pointer; }
   .lightbox {
     position: fixed; inset: 0; z-index: 1000;
     display: flex; align-items: center; justify-content: center;
@@ -1380,190 +1376,25 @@
     <a href="/#services">Services</a>
     <a href="/hotel">Hotels</a>
     <a href="/tours">Tours</a>
-    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
     <a href="assets/pdfs/sharlena_travels_hotel_portfolio.pdf" target="_blank" rel="noopener">Hotel portfolio</a>
+    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
     <a href="assets/pdfs/sharlena_travels_tour_portfolio.pdf" target="_blank" rel="noopener">Tour portfolio</a>
   </div>
   <small>&copy; <span id="year"></span> DodoBumBum LLC · Photography · Short-form video</small>
 </footer>
-
-<script>
-  // Header: cream once scrolled; the section nav marks the section in view
-  (() => {
-    const header = document.getElementById('nav');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 80);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    const links = [...header.querySelectorAll('.secnav a[href^="#"]')];
-    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if (targets.length) {
-      const spy = new IntersectionObserver(entries => entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
-      }), { rootMargin: '-45% 0px -50% 0px' });
-      targets.forEach(t => spy.observe(t));
-    }
-    const y = document.getElementById('year');
-    if (y) y.textContent = new Date().getFullYear();
-  })();
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.exchange-col, .step, .intro > *, .plusone-inner > *, .about-inner > *');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.opacity = '1';
-        e.target.style.transform = 'translateY(0)';
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealEls.forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(24px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-</script>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
   <button class="lb-close" aria-label="Close">&times;</button>
   <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
   <figure>
-    <img src="" alt="">
+    <img alt="">
     <figcaption></figcaption>
   </figure>
   <button class="lb-next" aria-label="Next photo">&#8250;</button>
 </div>
 
-<script>
-  // Lightbox: click a photo to enlarge it
-  (() => {
-    const lb = document.getElementById('lightbox');
-    const lbImg = lb.querySelector('img');
-    const lbCap = lb.querySelector('figcaption');
-    const imgs = [...document.querySelectorAll('.shot img, .photo img, .plusone-photo img')];
-    let index = 0, lastFocus = null;
-
-    const show = (i) => {
-      index = (i + imgs.length) % imgs.length;
-      const img = imgs[index];
-      const full = img.getAttribute('src');
-      lbImg.src = /\.avif$/.test(img.currentSrc || '') ? full.replace(/\.[^.]+$/, '.avif') : full;
-      lbImg.alt = img.alt;
-      const quote = img.closest('.shot, .grid-item')?.querySelector('.shot-caption, .overlay-caption');
-      lbCap.textContent = quote ? quote.textContent : img.alt;
-    };
-    const open = (i) => {
-      lastFocus = document.activeElement;
-      show(i);
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lb-lock');
-      lb.querySelector('.lb-close').focus();
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('lb-lock');
-      if (lastFocus) lastFocus.focus();
-    };
-
-    imgs.forEach((img, i) => {
-      const target = img.closest('.shot, .grid-item, .plusone-photo') || img.closest('.photo');
-      target.setAttribute('tabindex', '0');
-      target.setAttribute('role', 'button');
-      target.setAttribute('aria-label', 'Enlarge photo: ' + img.alt);
-      target.addEventListener('click', () => open(i));
-      target.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-      });
-    });
-
-    lb.addEventListener('click', (e) => {
-      if (e.target.closest('.lb-prev')) return show(index - 1);
-      if (e.target.closest('.lb-next')) return show(index + 1);
-      if (e.target !== lbImg) close();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') show(index - 1);
-      else if (e.key === 'ArrowRight') show(index + 1);
-    });
-  })();
-</script>
-<script>
-  // Email: stored reversed and split so scrapers reading the HTML don't find an address;
-  // the real mailto link is built only in the visitor's browser.
-  document.querySelectorAll('.js-email').forEach(a => {
-    const rev = str => str.split('').reverse().join('');
-    const addr = rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d);
-    a.href = 'mai' + 'lto:' + addr;
-    a.textContent = addr;
-  });
-</script>
-<script>
-  // Videos: play muted while on screen. Click anywhere on a video to play it with sound,
-  // turn the sound on, or pause it. Only one video plays with sound at a time.
-  (() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vids = [...document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video')];
-    const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) { if (!v.dataset.userPaused && !reduce) v.play().catch(() => {}); }
-      else { v.pause(); v.muted = true; }
-    }), { threshold: 0.5 });
-    vids.forEach(v => {
-      const box = v.parentElement;
-      box.classList.add('vid');
-      let btn = box.querySelector('.reel-toggle');
-      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'reel-toggle'; box.appendChild(btn); }
-      // Speed button: cycles 1x → 1.5x → 2x
-      const speeds = [1, 1.5, 2];
-      const speed = document.createElement('button');
-      speed.type = 'button'; speed.className = 'reel-toggle vid-speed';
-      const setSpeed = r => {
-        v.playbackRate = v.defaultPlaybackRate = r;
-        speed.textContent = r + 'x';
-        speed.setAttribute('aria-label', 'Playback speed ' + r + 'x. Change speed');
-      };
-      setSpeed(1);
-      speed.addEventListener('click', e => {
-        e.stopPropagation();
-        setSpeed(speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length] || 1);
-      });
-      box.appendChild(speed);
-      const icon = document.createElement('span');
-      icon.className = 'vid-play'; icon.setAttribute('aria-hidden', 'true');
-      box.appendChild(icon);
-      const sync = () => {
-        const state = v.paused ? 'paused' : v.muted ? 'muted' : 'playing';
-        box.dataset.state = state;
-        btn.textContent = { paused: 'Play', muted: 'Unmute', playing: 'Pause' }[state];
-        btn.setAttribute('aria-label', { paused: 'Play video with sound', muted: 'Turn sound on', playing: 'Pause video' }[state]);
-      };
-      ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
-      // Reels play once: don't restart on scroll-back after they finish (click to replay).
-      if (!v.loop) v.addEventListener('ended', () => { v.dataset.userPaused = '1'; });
-      sync();
-      box.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
-        if (v.paused || v.muted) {
-          vids.forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.pause(); o.dataset.userPaused = '1'; } });
-          delete v.dataset.userPaused;
-          v.muted = false;
-          v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-        } else {
-          v.dataset.userPaused = '1';
-          v.pause();
-        }
-      });
-      io.observe(v);
-    });
-  })();
-</script>
+<script src="assets/js/site.js" defer></script>
 <script src="assets/js/runt.js" defer></script>
 </body>
 </html>
