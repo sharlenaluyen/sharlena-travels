@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/img/whale-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -39,7 +39,6 @@
   /* Runt rule: no single word alone on a last line */
   h1, h2, h3, h4 { text-wrap: balance; }
   p, li, blockquote, figcaption { text-wrap: pretty; }
-
 
   html { scroll-behavior: smooth; scroll-padding-top: 120px; }
   body { font-family: 'Inter', sans-serif; font-weight: 300; background: var(--cream); color: var(--ink); overflow-x: hidden; }
@@ -68,13 +67,11 @@
     display: inline-flex; align-items: center; gap: 14px;
     font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none;
     padding: 18px 34px; border: 1px solid var(--forest); color: var(--forest); background: transparent;
-    transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s; white-space: nowrap; cursor: pointer;
+    transition: background 0.4s, color 0.4s, border-color 0.4s; white-space: nowrap; cursor: pointer;
   }
   .btn span { font-size: 15px; letter-spacing: 0; transition: transform 0.4s; }
   .btn:hover { background: var(--forest); color: var(--cream); }
   .btn:hover span { transform: translateX(5px); }
-  .btn-light { background: var(--cream); border-color: var(--cream); color: var(--forest); box-shadow: 0 10px 30px rgba(28,43,30,0.18); }
-  .btn-light:hover { background: var(--rose); border-color: var(--rose); color: var(--cream); transform: translateY(-2px); }
   .btn-rose { background: var(--rose); border-color: var(--rose); color: var(--cream); }
   .btn-rose:hover { background: var(--forest); border-color: var(--forest); }
 
@@ -207,12 +204,11 @@
   }
   .phone-arrow:hover { background: var(--rose); color: var(--cream); }
   .phone-prev { left: -20px; } .phone-next { right: -20px; }
-  .phone-dots { display: flex; justify-content: center; gap: 0; margin-top: 8px; }
+  .phone-dots { display: flex; justify-content: center; margin-top: 8px; }
   .phone-dots button { width: 7px; height: 7px; box-sizing: content-box; padding: 10px; background-clip: content-box; border-radius: 50%; border: none; background-color: rgba(28,43,30,0.2); cursor: pointer; }
   .phone-dots button.on { background-color: var(--forest); }
   .phone-hint { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 12px; }
   .featured-text { flex: 1 1 380px; max-width: 500px; text-align: center; }
-  .featured-text .eyebrow { color: var(--sage); }
   .featured-sub { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
   .featured-text h2 { font-size: clamp(32px, 3.6vw, 48px); margin-top: 10px; }
   .featured-text .rule { margin: 24px auto; }
@@ -224,15 +220,13 @@
   .text-link:hover { color: var(--rose); border-color: var(--rose); }
 
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes drip { to { top: 100%; } }
 
   /* ── PAST CLIENTS (forest) ── */
   .clients { background: var(--forest); color: var(--cream); padding: clamp(40px, 5vw, 64px) 0; }
   .clients .center { padding: 0 var(--pad); }
-  .clients h2 { font-size: clamp(22px, 2.4vw, 32px); }
+  .clients h2 { font-size: clamp(22px, 2.4vw, 32px); color: var(--cream); }
   .clients .eyebrow { color: var(--rose-lt); }
   .clients .rule { background: var(--rose-lt); }
-  .clients h2 { color: var(--cream); }
   /* Past clients: one compact row that drifts sideways; pauses on hover or keyboard focus */
   .client-marquee {
     margin-top: clamp(24px, 3vw, 36px); overflow: hidden;
@@ -304,12 +298,11 @@
   .pf-grid .reel-cards {
     grid-template-columns: repeat(3, calc(var(--h) * 9 / 16)); max-width: none; margin: 0; padding: 0;
   }
-  .pf-grid .reel-card:nth-child(2) { margin-top: 0; }
   .pf-grid .reel-cap { left: 16px; right: 16px; bottom: 16px; }
   .pf-grid .reel-loc { font-size: 8.5px; letter-spacing: 0.18em; }
   .pf-grid .reel-title { font-size: clamp(16px, 1.45vw, 22px); }
   .pf-grid .vid-play { top: 36%; }
-  .pf-side .eyebrow { color: var(--sage); margin-bottom: 12px; }
+  .pf-side .eyebrow { margin-bottom: 12px; }
   .pf-list { list-style: none; border-top: 1px solid rgba(28,43,30,0.14); margin-bottom: 20px; }
   .pf-list li { border-bottom: 1px solid rgba(28,43,30,0.14); }
   .pf-doc {
@@ -335,7 +328,6 @@
   .tab[aria-selected="true"] { background: var(--forest); color: var(--cream); }
   .tab:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
   .panel[hidden] { display: none; }
-  .panel-inner { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
 
   /* staggered reel cards */
   .reel-cards {
@@ -345,28 +337,13 @@
   .reel-card {
     position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--forest); color: var(--cream);
   }
-  .reel-card:nth-child(2) { margin-top: clamp(32px, 5vw, 72px); }
   .reel-card video, .reel-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s ease; }
-  .reel-card:hover video, .reel-card:hover > img, .reel-card:hover > picture > img { transform: scale(1.05); }
+  .reel-card:hover video, .reel-card:hover > picture > img { transform: scale(1.05); }
   .reel-card::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(rgba(28,43,30,0) 50%, rgba(28,43,30,0.7));
   }
-  .reel-card.is-placeholder > img, .reel-card.is-placeholder > picture > img { filter: saturate(0.6) brightness(0.55); }
-  .reel-soon {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
-    font-size: 9.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,246,241,0.85);
-    white-space: nowrap;
-  }
-  .reel-soon::before {
-    content: ''; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(232,196,177,0.7);
-    background: conic-gradient(from 0deg, transparent 0 0) ;
-  }
-  .reel-soon::after {
-    content: ''; position: absolute; top: 18px; left: calc(50% - 4px);
-    border-left: 14px solid var(--rose-lt); border-top: 9px solid transparent; border-bottom: 9px solid transparent;
-  }
+  .reel-card.is-placeholder > picture > img { filter: saturate(0.6) brightness(0.55); }
   .reel-cap { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 2; }
   .reel-loc { font-size: 9.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose-lt); }
   .reel-title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; margin-top: 6px; }
@@ -378,49 +355,6 @@
     padding: 7px 12px; cursor: pointer;
   }
   .reel-toggle:hover { background: var(--rose); border-color: var(--rose); }
-
-  .case-head {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end;
-    margin: clamp(64px, 8vw, 100px) 0 32px; padding-bottom: 20px; border-bottom: 1px solid rgba(28,43,30,0.12);
-  }
-  .case-head .eyebrow { color: var(--sage); margin-bottom: 10px; }
-  .case-head .body-copy { font-size: 14px; }
-  .case-section { background: var(--sand); padding: clamp(80px, 10vw, 120px) 0; }
-  .case-head-first { margin-top: 0; }
-  .note { font-size: 12.5px; font-style: italic; color: var(--muted); margin-top: 6px; }
-
-  .gallery { column-count: 3; column-gap: 12px; }
-  .shot { position: relative; overflow: hidden; margin-bottom: 12px; break-inside: avoid; background: var(--cream); }
-  .shot img { width: 100%; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
-  .shot:hover img { transform: scale(1.04); }
-  .shot-overlay {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, rgba(28,43,30,0.88) 0%, rgba(28,43,30,0.3) 45%, transparent 70%);
-    opacity: 0; transition: opacity 0.4s ease;
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 22px;
-  }
-  .shot:hover .shot-overlay, .shot:focus-visible .shot-overlay { opacity: 1; }
-  .shot-tag { font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-lt); margin-bottom: 6px; }
-  .shot-caption { font-family: 'Playfair Display', serif; font-size: clamp(13px, 1.4vw, 16px); font-style: italic; color: var(--cream); line-height: 1.4; }
-
-  .subhead {
-    display: flex; align-items: baseline; gap: 16px;
-    margin: 64px 0 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(28,43,30,0.12);
-  }
-  .subhead .display { font-size: clamp(20px, 2vw, 26px); }
-
-  .docs { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-  .doc-card {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    padding: 32px; background: var(--forest); text-decoration: none; color: var(--cream);
-    transition: background 0.3s, transform 0.3s;
-  }
-  .doc-card:hover { background: var(--forest-2); transform: translateY(-3px); }
-  .doc-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose-lt); margin-bottom: 12px; }
-  .doc-title { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; margin-bottom: 10px; }
-  .doc-title em { font-style: italic; color: var(--rose-lt); }
-  .doc-body { font-size: 13.5px; line-height: 1.7; color: rgba(250,246,241,0.6); }
-  .doc-link { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-lt); }
 
   /* ── SERVICES (dark, alternating rows with photo carousels) ── */
   .services-wrap { background: var(--cream); padding: 0 var(--pad); }
@@ -452,16 +386,6 @@
   .svc-track::-webkit-scrollbar { display: none; }
   .svc-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; overflow: hidden; }
   .svc-slide img, .svc-slide video { width: 100%; height: 100%; object-fit: cover; }
-  .svc-placeholder {
-    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    background: linear-gradient(160deg, var(--forest-2) 0%, var(--forest) 75%); border: 1px dashed rgba(232,196,177,0.3);
-  }
-  .svc-placeholder::before { content: ''; width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(232,196,177,0.6); }
-  .svc-placeholder::after {
-    content: ''; position: absolute; top: calc(50% - 26px); left: calc(50% - 5px);
-    border-left: 15px solid var(--rose-lt); border-top: 10px solid transparent; border-bottom: 10px solid transparent;
-  }
-  .svc-placeholder span { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,246,241,0.6); }
   .svc-badge {
     position: absolute; top: 18px; left: 18px; z-index: 2; pointer-events: none;
     font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
@@ -490,7 +414,6 @@
 
   /* ── VIDEO: click anywhere on a video to play it ── */
   .vid { position: relative; cursor: pointer; }
-  .vid .reel-toggle { position: absolute; top: 14px; right: 14px; z-index: 3; }
   .vid .vid-speed { right: auto; left: 14px; letter-spacing: 0.08em; text-transform: none; }
   .vid-play {
     position: absolute; top: 50%; left: 50%; z-index: 2; width: 64px; height: 64px; margin: -32px 0 0 -32px;
@@ -540,7 +463,7 @@
     position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--forest);
     height: clamp(400px, calc(100vh - 300px), 620px);
   }
-  .quote-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .quote-video video { width: 100%; height: 100%; object-fit: cover; }
   .quote-stack { display: grid; grid-template-rows: auto 1fr; gap: clamp(14px, 1.6vw, 20px); min-width: 0; }
   .quote-stack .quote-grid { margin-top: 0; gap: clamp(14px, 1.6vw, 20px); grid-template-columns: 1fr 1fr; }
   .quote-stack .quote-card { gap: 18px; padding: clamp(22px, 2.2vw, 32px); }
@@ -558,9 +481,8 @@
 
   /* ── CONTACT ── */
   .contact { padding: clamp(90px, 11vw, 140px) var(--pad); background: var(--cream); }
-  .portfolio + .services-wrap { padding-top: 0; }
   .contact-inner { max-width: 760px; margin: 0 auto; }
-  .contact .body-copy { margin: 0 auto 40px; max-width: 560px; }
+  .contact .body-copy { margin: 24px auto 40px; max-width: 560px; }
   .contact-note { margin-top: 18px; font-size: 12px; color: var(--muted); }
   .contact-direct {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
@@ -587,23 +509,9 @@
   .ft-links a { display: inline-block; padding: 12px 0; font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; color: rgba(250,246,241,0.7); }
   .ft-links a:hover { color: var(--rose-lt); }
   footer small { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
-
-  /* ── LIGHTBOX ── */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
-    padding: 48px 16px; background: rgba(28,43,30,0.94);
-    opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; cursor: pointer;
-  }
-  .lightbox.open { opacity: 1; visibility: visible; }
-  .lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; max-height: 100%; }
-  .lightbox img { max-width: min(92vw, 1400px); max-height: 82vh; object-fit: contain; box-shadow: 0 20px 60px rgba(28,43,30,0.4); cursor: default; }
-  .lightbox figcaption { color: var(--sand); font-size: 0.85rem; text-align: center; max-width: 640px; line-height: 1.5; }
-  .lightbox button { position: absolute; background: none; border: none; color: var(--sand); font-size: 2.2rem; line-height: 1; cursor: pointer; padding: 12px; opacity: 0.8; }
-  .lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
-  .lb-close { top: 12px; right: 16px; }
-  .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
-  .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
-  body.lb-lock { overflow: hidden; }
+  footer { position: relative; }
+  .ft-stars { position: absolute; right: var(--pad); bottom: 14px; display: flex; gap: 2px; }
+  .ft-stars a { display: inline-block; padding: 6px; font-size: 11px; line-height: 1; text-decoration: none; color: transparent; outline: none; user-select: none; }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 1000px) {
@@ -612,17 +520,13 @@
   }
   @media (max-width: 800px) {
     .pf-grid .reel-cards { grid-template-columns: repeat(3, 72%); }
-    .about-grid, .svc-row, .case-head { grid-template-columns: 1fr; }
+    .about-grid, .svc-row { grid-template-columns: 1fr; }
     .svc-row:nth-child(even) .svc-media { order: 0; }
     .about-photo { max-width: 380px; }
     .contact-direct { grid-template-columns: 1fr; }
-    .contact-direct a { min-height: 0; }
-    .gallery { column-count: 2; column-gap: 8px; }
-    .shot { margin-bottom: 8px; }
     .reel-cards { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .reel-cards::-webkit-scrollbar { display: none; }
     .reel-card { scroll-snap-align: center; }
-    .reel-card:nth-child(2) { margin-top: 0; }
     .hero-credit { display: none; }
     .phone { flex-basis: 78%; max-width: 78%; }
     .phone-prev { left: -12px; } .phone-next { right: -12px; }
@@ -1042,7 +946,7 @@
     <p class="eyebrow">Let's talk</p>
     <div class="rule"></div>
     <h2 class="display h-xl">Ready to show them what it's <em>really&nbsp;like?</em></h2>
-    <div class="body-copy" style="margin-top:24px;"><p>Book a free 20-minute call. We'll talk through your property or destination, what you want people to book, and whether a partnership makes sense for both of&nbsp;us.</p></div>
+    <div class="body-copy"><p>Book a free 20-minute call. We'll talk through your property or destination, what you want people to book, and whether a partnership makes sense for both of&nbsp;us.</p></div>
     <a class="btn btn-rose" href="https://calendly.com/sharlena/personal-meeting" target="_blank" rel="noopener">Book a call <span>→</span></a>
     <p class="contact-note">No commitment. No sales&nbsp;pitch.</p>
     <div class="contact-direct">
@@ -1064,65 +968,38 @@
     <a href="#services">Services</a>
     <a href="/hotel">Hotels</a>
     <a href="/tours">Tours</a>
-    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
     <a href="assets/pdfs/sharlena_travels_hotel_portfolio.pdf" target="_blank" rel="noopener">Hotel portfolio</a>
+    <!-- PLACEHOLDER PDF: upload assets/pdfs/sharlena_travels_tour_portfolio.pdf -->
     <a href="assets/pdfs/sharlena_travels_tour_portfolio.pdf" target="_blank" rel="noopener">Tour portfolio</a>
   </div>
   <small>&copy; <span id="year"></span> DodoBumBum LLC · Photography · Short-form video</small>
+  <div class="ft-stars">
+    <a class="js-doc" data-f="teehs_etar_cgu_levart_neyul_anelrahs" target="_blank" rel="nofollow noopener" aria-label="Rate sheet (PDF)">&#9733;</a>
+    <a class="js-doc" data-f="teehs_relles_egnahcxe_eht_neyul_anelrahs" target="_blank" rel="nofollow noopener" aria-label="The Exchange seller sheet (PDF)">&#9733;</a>
+  </div>
 </footer>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
-  <button class="lb-close" aria-label="Close">&times;</button>
-  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
-  <figure><img src="" alt=""><figcaption></figcaption></figure>
-  <button class="lb-next" aria-label="Next photo">&#8250;</button>
-</div>
-
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Email: stored reversed and split so scrapers reading the HTML don't find an address;
-  // the real mailto link is built only in the visitor's browser.
-  document.querySelectorAll('.js-email').forEach(a => {
-    const rev = str => str.split('').reverse().join('');
-    const addr = rev(a.dataset.u) + String.fromCharCode(64) + rev(a.dataset.d);
-    a.href = 'mai' + 'lto:' + addr;
-    a.querySelector('span').textContent = addr;
-  });
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Header: cream once scrolled; the section nav marks the section in view
+  // Hero video: keep it looping while on screen. Some servers don't support seeking, which
+  // can stop the built-in loop, so restart it by hand when it ends; pause it once scrolled
+  // away and resume when it (or the tab) comes back.
   (() => {
-    const header = document.getElementById('nav');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 80);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    const links = [...header.querySelectorAll('.secnav a[href^="#"]')];
-    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    if (targets.length) {
-      const spy = new IntersectionObserver(entries => entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
-      }), { rootMargin: '-45% 0px -50% 0px' });
-      targets.forEach(t => spy.observe(t));
-    }
-    const y = document.getElementById('year');
-    if (y) y.textContent = new Date().getFullYear();
+    const hero = document.getElementById('hero-video');
+    let inView = true;
+    const play = () => { if (inView && !document.hidden) hero.play().catch(() => {}); };
+    hero.addEventListener('ended', () => {
+      hero.currentTime = 0;
+      hero.play().catch(() => { hero.load(); play(); });
+    });
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      inView ? play() : hero.pause();
+    }).observe(hero);
+    document.addEventListener('visibilitychange', play);
+    play();
   })();
 
-  // Hero video: keep it looping. Some servers don't support seeking, which can stop the
-  // built-in loop, so restart it by hand when it ends and resume when the tab comes back.
-  const heroVideo = document.getElementById('hero-video');
-  const playHero = () => heroVideo.play().catch(() => {});
-  heroVideo.addEventListener('ended', () => {
-    heroVideo.currentTime = 0;
-    heroVideo.play().catch(() => { heroVideo.load(); playHero(); });
-  });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) playHero(); });
-  playHero();
-
-  // Tabs: Properties / Experiences (also reachable via #properties / #experiences)
+  // Tabs: Properties / Experiences / Destinations (also reachable via #properties etc.)
   (() => {
     const tabs = [...document.querySelectorAll('.tab')];
     const select = (tab, focus) => {
@@ -1151,70 +1028,23 @@
     fromHash();
   })();
 
-  // Videos: play muted while on screen. Click anywhere on a video to play it with sound,
-  // turn the sound on, or pause it. Only one video plays with sound at a time.
-  (() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vids = [...document.querySelectorAll('.reel-card video, .svc-slide video, .phone-slide video, .quote-video video')];
-    const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) { if (!v.dataset.userPaused && !reduce) v.play().catch(() => {}); }
-      else { v.pause(); v.muted = true; }
-    }), { threshold: 0.5 });
-    vids.forEach(v => {
-      const box = v.parentElement;
-      box.classList.add('vid');
-      let btn = box.querySelector('.reel-toggle');
-      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'reel-toggle'; box.appendChild(btn); }
-      // Speed button: cycles 1x → 1.5x → 2x
-      const speeds = [1, 1.5, 2];
-      const speed = document.createElement('button');
-      speed.type = 'button'; speed.className = 'reel-toggle vid-speed';
-      const setSpeed = r => {
-        v.playbackRate = v.defaultPlaybackRate = r;
-        speed.textContent = r + 'x';
-        speed.setAttribute('aria-label', 'Playback speed ' + r + 'x. Change speed');
-      };
-      setSpeed(1);
-      speed.addEventListener('click', e => {
-        e.stopPropagation();
-        setSpeed(speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length] || 1);
-      });
-      box.appendChild(speed);
-      const icon = document.createElement('span');
-      icon.className = 'vid-play'; icon.setAttribute('aria-hidden', 'true');
-      box.appendChild(icon);
-      const sync = () => {
-        const state = v.paused ? 'paused' : v.muted ? 'muted' : 'playing';
-        box.dataset.state = state;
-        btn.textContent = { paused: 'Play', muted: 'Unmute', playing: 'Pause' }[state];
-        btn.setAttribute('aria-label', { paused: 'Play video with sound', muted: 'Turn sound on', playing: 'Pause video' }[state]);
-      };
-      ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
-      // Reels play once: don't restart on scroll-back after they finish (click to replay).
-      if (!v.loop) v.addEventListener('ended', () => { v.dataset.userPaused = '1'; });
-      sync();
-      box.addEventListener('click', e => {
-        if (e.target.closest('a')) return;
-        if (v.paused || v.muted) {
-          vids.forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.pause(); o.dataset.userPaused = '1'; } });
-          delete v.dataset.userPaused;
-          v.muted = false;
-          v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-        } else {
-          v.dataset.userPaused = '1';
-          v.pause();
-        }
-      });
-      io.observe(v);
-    });
-  })();
+  // Run fn at most once per frame while a track scrolls
+  const onScrollFrame = (track, fn) => {
+    let queued = false;
+    track.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fn(); });
+    }, { passive: true });
+    fn();
+  };
+  const slideIndex = track => Math.round(track.scrollLeft / track.clientWidth);
 
   // Featured phone carousel: arrows + dots
   document.querySelectorAll('.phone').forEach(phone => {
     const track = phone.querySelector('.phone-track');
     const n = track.children.length;
     const dots = phone.querySelector('.phone-dots');
-    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
     const go = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth });
     for (let i = 0; i < n; i++) {
       const d = document.createElement('button');
@@ -1223,11 +1053,12 @@
       d.addEventListener('click', () => go(i));
       dots.appendChild(d);
     }
-    const sync = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur()));
-    phone.querySelector('.phone-prev').addEventListener('click', () => go(cur() - 1));
-    phone.querySelector('.phone-next').addEventListener('click', () => go(cur() + 1));
-    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    sync();
+    phone.querySelector('.phone-prev').addEventListener('click', () => go(slideIndex(track) - 1));
+    phone.querySelector('.phone-next').addEventListener('click', () => go(slideIndex(track) + 1));
+    onScrollFrame(track, () => {
+      const cur = slideIndex(track);
+      [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+    });
   });
 
   // Service carousels: arrows, counter, progress bar
@@ -1236,78 +1067,22 @@
     const slides = track.children.length;
     const count = media.querySelector('.svc-count');
     const bar = media.querySelector('.svc-bar i');
-    const arrows = media.querySelectorAll('.svc-arrow');
     const pad = n => String(n).padStart(2, '0');
-    const update = () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      count.textContent = pad(i + 1) + ' / ' + pad(slides);
-      bar.style.width = ((i + 1) / slides * 100) + '%';
-    };
-    if (slides < 2) arrows.forEach(a => a.hidden = true);
-    arrows.forEach(a => a.addEventListener('click', () => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      const next = (i + Number(a.dataset.dir) + slides) % slides;
+    let shown = -1;
+    media.querySelectorAll('.svc-arrow').forEach(a => a.addEventListener('click', () => {
+      const next = (slideIndex(track) + Number(a.dataset.dir) + slides) % slides;
       track.scrollTo({ left: next * track.clientWidth });
     }));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    update();
+    onScrollFrame(track, () => {
+      const i = slideIndex(track);
+      if (i === shown) return;
+      shown = i;
+      count.textContent = pad(i + 1) + ' / ' + pad(slides);
+      bar.style.width = ((i + 1) / slides * 100) + '%';
+    });
   });
-
-  // Lightbox: click a photo to enlarge it; arrows move through photos in view
-  (() => {
-    const lb = document.getElementById('lightbox');
-    const lbImg = lb.querySelector('img');
-    const lbCap = lb.querySelector('figcaption');
-    let list = [], index = 0, lastFocus = null;
-    const visible = () => [...document.querySelectorAll('img[data-lb]')].filter(i => i.offsetParent !== null);
-    const show = i => {
-      index = (i + list.length) % list.length;
-      const img = list[index];
-      const full = img.getAttribute('src');
-      lbImg.src = /\.avif$/.test(img.currentSrc || '') ? full.replace(/\.[^.]+$/, '.avif') : full;
-      lbImg.alt = img.alt;
-      const quote = img.closest('figure')?.querySelector('.shot-caption');
-      lbCap.textContent = quote ? quote.textContent : img.alt;
-    };
-    const open = img => {
-      list = visible();
-      lastFocus = document.activeElement;
-      show(list.indexOf(img));
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lb-lock');
-      lb.querySelector('.lb-close').focus();
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('lb-lock');
-      if (lastFocus) lastFocus.focus();
-    };
-    document.querySelectorAll('img[data-lb]').forEach(img => {
-      const target = img.closest('figure');
-      target.tabIndex = 0;
-      target.setAttribute('role', 'button');
-      target.setAttribute('aria-label', 'Enlarge photo: ' + img.alt);
-      target.style.cursor = 'pointer';
-      target.addEventListener('click', () => open(img));
-      target.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
-      });
-    });
-    lb.addEventListener('click', e => {
-      if (e.target.closest('.lb-prev')) return show(index - 1);
-      if (e.target.closest('.lb-next')) return show(index + 1);
-      if (e.target !== lbImg) close();
-    });
-    document.addEventListener('keydown', e => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') show(index - 1);
-      else if (e.key === 'ArrowRight') show(index + 1);
-    });
-  })();
 </script>
+<script src="assets/js/site.js" defer></script>
 <script src="assets/js/runt.js" defer></script>
 </body>
 </html>
