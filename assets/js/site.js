@@ -106,8 +106,12 @@
     const lbImg = lb.querySelector('img');
     const lbCap = lb.querySelector('figcaption');
     let index = 0, lastFocus = null;
-    const show = i => {
+    const show = (i, dir = 1) => {
       index = (i + imgs.length) % imgs.length;
+      // Skip photos hidden by a gallery filter
+      for (let n = 0; n < imgs.length && imgs[index].closest('[hidden]'); n++) {
+        index = (index + dir + imgs.length) % imgs.length;
+      }
       const img = imgs[index];
       const full = img.getAttribute('src');
       lbImg.src = /\.avif$/.test(img.currentSrc || '') ? full.replace(/\.[^.]+$/, '.avif') : full;
@@ -140,17 +144,27 @@
       });
     });
     lb.addEventListener('click', e => {
-      if (e.target.closest('.lb-prev')) return show(index - 1);
+      if (e.target.closest('.lb-prev')) return show(index - 1, -1);
       if (e.target.closest('.lb-next')) return show(index + 1);
       if (e.target !== lbImg) close();
     });
     document.addEventListener('keydown', e => {
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') show(index - 1);
+      else if (e.key === 'ArrowLeft') show(index - 1, -1);
       else if (e.key === 'ArrowRight') show(index + 1);
     });
   }
+
+  // Gallery filter: show only the photos in the chosen category
+  const filters = document.querySelectorAll('.glance-filter');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    const cat = btn.dataset.filter;
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('.glance-item').forEach(item => {
+      item.hidden = cat !== 'all' && !item.dataset.cat.split(' ').includes(cat);
+    });
+  }));
 
   // Scroll reveal: fade blocks up as they come into view
   const revealEls = document.querySelectorAll('.deliverable-item, .exchange-col, .step, .intro > *, .plusone-inner > *, .about-inner > *');

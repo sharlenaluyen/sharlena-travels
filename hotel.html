@@ -471,101 +471,48 @@
     color: var(--rose-lt);
   }
 
-  /* ── WHAT YOU GET ── */
-  .deliverables-section {
-    padding: 100px 48px;
-    background: var(--cream);
-  }
-  .deliverables-grid {
-    max-width: 1200px;
-    margin: 60px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: rgba(28,43,30,0.08);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .deliverable-item {
-    background: var(--cream);
-    padding: 44px 36px;
-    transition: background 0.3s;
-  }
-  .deliverable-item:hover { background: var(--sand); }
-  .deliverable-item:last-child:nth-child(3n+2) { grid-column: span 2; }
-  .deliverable-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    font-weight: 400;
-    color: var(--rose);
-    opacity: 0.6;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .deliverable-title {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--forest);
-    margin-bottom: 12px;
-  }
-  .deliverable-body {
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--muted);
-  }
-
-  /* ── HOW IT WORKS ── */
-  .process-section {
+  /* ── AT A GLANCE (filterable gallery) ── */
+  .glance-section {
     padding: 100px 48px;
     background: var(--forest);
   }
-  .process-inner {
+  .glance-inner {
     max-width: 1200px;
     margin: 0 auto;
   }
-  .process-section .section-title { color: var(--cream); }
-  .process-section .section-header { border-color: rgba(250,246,241,0.1); }
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 48px;
-    margin-top: 60px;
+  .glance-section .section-title { color: var(--cream); }
+  .glance-section .section-header { border-color: rgba(250,246,241,0.1); }
+  .glance-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
   }
-  .step {
-    position: relative;
-  }
-  .step::after {
-    content: '→';
-    position: absolute;
-    right: -28px;
-    top: 0;
-    color: rgba(250,246,241,0.15);
-    font-size: 20px;
-  }
-  .step:last-child::after { display: none; }
-  .step-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 52px;
-    font-weight: 400;
-    color: rgba(250,246,241,0.08);
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .step-title {
-    font-size: 13px;
+  .glance-filter {
+    font-family: inherit;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--rose-lt);
-    margin-bottom: 12px;
+    color: rgba(250,246,241,0.7);
+    background: none;
+    border: 1px solid rgba(250,246,241,0.25);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
   }
-  .step-body {
-    font-size: 14px;
-    line-height: 1.75;
-    color: rgba(250,246,241,0.55);
+  .glance-filter:hover { color: var(--cream); border-color: var(--rose-lt); }
+  .glance-filter[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: var(--cream); }
+  .glance-grid {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
+  .glance-item { aspect-ratio: 1; }
+  .glance-item[hidden] { display: none; }
 
   /* ── ABOUT ── */
   .about-section {
@@ -759,12 +706,8 @@
     .grid-repeat { grid-auto-rows: 180px; }
     .grid-repeat .grid-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
     .grid-repeat .grid-item:nth-child(7n+1), .grid-repeat .grid-item:nth-child(7n+4), .grid-repeat .grid-item:nth-child(7n+7) { grid-column: span 2; grid-row: span 2; }
-    .deliverables-section { padding: 72px 24px; }
-    .deliverables-grid { grid-template-columns: 1fr; }
-    .deliverable-item:last-child:nth-child(3n+2) { grid-column: auto; }
-    .process-section { padding: 72px 24px; }
-    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .step::after { display: none; }
+    .glance-section { padding: 72px 24px; }
+    .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .about-section { padding: 72px 24px; }
     .about-inner { grid-template-columns: 1fr; gap: 40px; }
     .about-portrait { max-width: 320px; }
@@ -863,8 +806,57 @@
     <p class="hero-sub">Photo and short-form video for boutique hotels and hospitality brands, made to move people from scrolling to&nbsp;booking.</p>
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
-      See the SunStar Alaska case study
+      See the work at a glance
     </div>
+  </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="glance-section" id="at-a-glance">
+  <div class="glance-inner">
+    <div class="section-header">
+      <span class="section-label">At a glance</span>
+      <h2 class="section-title">The whole property, one category at a&nbsp;time</h2>
+    </div>
+    <div class="glance-filters" role="group" aria-label="Filter photos by category">
+      <button type="button" class="glance-filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="glance-filter" data-filter="interior" aria-pressed="false">Interior</button>
+      <button type="button" class="glance-filter" data-filter="exterior" aria-pressed="false">Exterior</button>
+      <button type="button" class="glance-filter" data-filter="detail" aria-pressed="false">Detail</button>
+      <button type="button" class="glance-filter" data-filter="amenities" aria-pressed="false">Amenities</button>
+      <button type="button" class="glance-filter" data-filter="destination" aria-pressed="false">Surrounding Destination</button>
+      <button type="button" class="glance-filter" data-filter="transit" aria-pressed="false">In Transit</button>
+    </div>
+  </div>
+  <div class="glance-grid">
+    <div class="grid-item glance-item" data-cat="interior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_arrival-bed-suitcase-640.avif 640w, assets/img/hotel/Anchorage_AK_arrival-bed-suitcase-1024.avif 1024w, assets/img/hotel/Anchorage_AK_arrival-bed-suitcase.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_arrival-bed-suitcase.jpg" alt="Rumpled white bedding on a dark sleigh bed with a gold suitcase and knit cardigan beside it" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Anchorage_AK_arrival-bed-suitcase-640.jpg 640w, assets/img/hotel/Anchorage_AK_arrival-bed-suitcase-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_arrival-bed-suitcase.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_moody-hotel-room-640.avif 640w, assets/img/hotel/Anchorage_AK_moody-hotel-room.avif 1066w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_moody-hotel-room.jpg" alt="Warm lamplight on a sleigh bed, nightstand, and leather armchair seen through a doorway" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Anchorage_AK_moody-hotel-room-640.jpg 640w, assets/img/hotel/Anchorage_AK_moody-hotel-room.jpg 1066w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_artsy-view-hotel-room-640.avif 640w, assets/img/hotel/Anchorage_AK_artsy-view-hotel-room-1024.avif 1024w, assets/img/hotel/Anchorage_AK_artsy-view-hotel-room.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_artsy-view-hotel-room.jpg" alt="A bed lit by a floor lamp, with the coffee and snack station reflected in a mirror" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Anchorage_AK_artsy-view-hotel-room-640.jpg 640w, assets/img/hotel/Anchorage_AK_artsy-view-hotel-room-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_artsy-view-hotel-room.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/interior-natural-light-640.avif 640w, assets/img/hotel/interior-natural-light.avif 968w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/interior-natural-light.jpg" alt="A wooden balcony with camp chairs looking out over misty rice terraces" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/interior-natural-light-640.jpg 640w, assets/img/hotel/interior-natural-light.jpg 968w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/interior-atmosphere-640.avif 640w, assets/img/hotel/interior-atmosphere.avif 968w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/interior-atmosphere.jpg" alt="A woman reading a menu at a candlelit table in a glass-walled restaurant" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/interior-atmosphere-640.jpg 640w, assets/img/hotel/interior-atmosphere.jpg 968w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.jpg" alt="A lobby with a leather sofa, framed art, terrazzo floors, and a claw machine" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_7-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_7.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="interior amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.jpg" alt="A lobby bar with chalkboard menus for local beer on draft, coffee urns, and mid-century wall art" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_14-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_14.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.jpg" alt="The lit Hotel McCoy sign beside saguaros and a rainbow-painted arch at night" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_2-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_2.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.jpg" alt="Bicycles parked under a painted arch beside a Travel for All mural on a sunny afternoon" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_12-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_12.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.avif 1066w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.jpg" alt="A black-and-white desert mural of two skeletons on a scooter beside a row of patio chairs, the Hotel McCoy sign lit on the skyline" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_1-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_1.jpg 1066w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.jpg" alt="Red retro chairs and a small table outside a red door, a neon sign glowing in the window" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_4-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_4.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.avif 1066w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.jpg" alt="An outdoor walkway past guest rooms, with folding bistro chairs and a painted portrait on the wall" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_8-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_8.jpg 1066w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.jpg" alt="A long mural of a dog carrying a Sonoran hot dog across a desert scene, painted along the side of the hotel" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_9-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_9.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior destination"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/architecture-facade-640.avif 640w, assets/img/hotel/architecture-facade.avif 968w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/architecture-facade.jpg" alt="A row of ornate guild-house facades on a sunny square" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/architecture-facade-640.jpg 640w, assets/img/hotel/architecture-facade.jpg 968w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="exterior destination"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/exterior-golden-hour-640.avif 640w, assets/img/hotel/exterior-golden-hour.avif 968w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/exterior-golden-hour.jpg" alt="Gothic spires silhouetted against a cloudy sky above a canal and stone bridge" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/exterior-golden-hour-640.jpg 640w, assets/img/hotel/exterior-golden-hour.jpg 968w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="detail"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_welcome-letter-board-640.avif 640w, assets/img/hotel/Anchorage_AK_welcome-letter-board-1024.avif 1024w, assets/img/hotel/Anchorage_AK_welcome-letter-board.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_welcome-letter-board.jpg" alt="A welcome letter board, framed Alaska photos, and a Bear Feet Welcome sign above an entry shelf" loading="lazy" width="1600" height="1134" srcset="assets/img/hotel/Anchorage_AK_welcome-letter-board-640.jpg 640w, assets/img/hotel/Anchorage_AK_welcome-letter-board-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_welcome-letter-board.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="detail"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_bed-spread-640.avif 640w, assets/img/hotel/Anchorage_AK_bed-spread-1024.avif 1024w, assets/img/hotel/Anchorage_AK_bed-spread.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_bed-spread.jpg" alt="A breakfast tray with toast, juice, and a SunStar mug on a grey duvet, with Anchorage maps beside it" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Anchorage_AK_bed-spread-640.jpg 640w, assets/img/hotel/Anchorage_AK_bed-spread-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_bed-spread.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="detail"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/detail-still-life-640.avif 640w, assets/img/hotel/detail-still-life.avif 1038w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/detail-still-life.jpg" alt="A hand holding an iced taro drink with a CH-YEAH! sticker on the cup" loading="lazy" width="1038" height="1384" srcset="assets/img/hotel/detail-still-life-640.jpg 640w, assets/img/hotel/detail-still-life.jpg 1038w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="detail"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.avif 1066w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.jpg" alt="A neon Arcade sign glowing in a dark doorway, with a desert sunrise mural beyond" loading="lazy" width="1066" height="1600" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_3-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_3.jpg 1066w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_breakfast-640.avif 640w, assets/img/hotel/Anchorage_AK_breakfast-1024.avif 1024w, assets/img/hotel/Anchorage_AK_breakfast.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_breakfast.jpg" alt="An overhead view of a breakfast table of waffles, fruit, hash, and juice with a tattooed arm reaching for toast" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Anchorage_AK_breakfast-640.jpg 640w, assets/img/hotel/Anchorage_AK_breakfast-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_breakfast.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.jpg" alt="A coffee and drinks counter with mid-century starburst art and glass-front fridges" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_13-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_13.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.jpg" alt="A game room with pinball machines, patterned wallpaper, and a small bistro table" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_10-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_10.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.jpg" alt="A fitness room with dumbbells and machines under a tall arched window" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_11-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_11.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.jpg" alt="A courtyard at night under string lights, with a ping pong table, patterned cushions, and a mural of a woman in red" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_5-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_5.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6-640.avif 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.jpg" alt="A lawn under string lights with a ping pong table and an oversized four-in-a-row game" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Tucson_AZ_Hotel_McCoy_6-640.jpg 640w, assets/img/hotel/Tucson_AZ_Hotel_McCoy_6.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="amenities"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/amenity-natural-context-640.avif 640w, assets/img/hotel/amenity-natural-context-1024.avif 1024w, assets/img/hotel/amenity-natural-context.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/amenity-natural-context.jpg" alt="Feet in a hammock beside a puzzle book and banana, with a garden, a cat, and mountains beyond" loading="lazy" width="1600" height="899" srcset="assets/img/hotel/amenity-natural-context-640.jpg 640w, assets/img/hotel/amenity-natural-context-1024.jpg 1024w, assets/img/hotel/amenity-natural-context.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="destination"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/Anchorage_AK_map-exploring-640.avif 640w, assets/img/hotel/Anchorage_AK_map-exploring-1024.avif 1024w, assets/img/hotel/Anchorage_AK_map-exploring.avif 1600w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/Anchorage_AK_map-exploring.jpg" alt="A guest kneeling on the floor pointing at an Alaska map surrounded by Anchorage guides" loading="lazy" width="1600" height="1066" srcset="assets/img/hotel/Anchorage_AK_map-exploring-640.jpg 640w, assets/img/hotel/Anchorage_AK_map-exploring-1024.jpg 1024w, assets/img/hotel/Anchorage_AK_map-exploring.jpg 1600w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
+    <div class="grid-item glance-item" data-cat="transit"><div class="photo"><picture><source type="image/avif" srcset="assets/img/hotel/surroundings-destination-640.avif 640w, assets/img/hotel/surroundings-destination.avif 968w" sizes="(max-width: 900px) 46vw, 300px"><img src="assets/img/hotel/surroundings-destination.jpg" alt="A passenger reflected in a bus window over green countryside at sunset" loading="lazy" width="968" height="1290" srcset="assets/img/hotel/surroundings-destination-640.jpg 640w, assets/img/hotel/surroundings-destination.jpg 968w" sizes="(max-width: 900px) 46vw, 300px"></picture></div></div>
   </div>
 </section>
 
@@ -954,7 +946,7 @@
     <div class="quote-video"><video src="assets/testimonials/Testimonial_Sondra.mp4" poster="assets/img/posters/Testimonial_Sondra.jpg" muted playsinline preload="none" aria-label="Video testimonial: Sondra, owner of SunStar Alaska Bed and Breakfast, talks about working with Sharlena (captioned)"></video></div>
     <figure class="ihw-quote">
       <span class="section-label">In her words</span>
-      <blockquote><p>She communicated with me throughout the full process, which I fully&nbsp;appreciated.</p></blockquote>
+      <blockquote><p>It was completely [a] different [experience] from working with other content creators, but Sharlena was very creative in her process and what she provided back to&nbsp;me.</p></blockquote>
       <figcaption><span class="ihw-name">Sondra</span><span class="ihw-role">Owner · SunStar Alaska Bed &amp; Breakfast, Anchorage</span></figcaption>
     </figure>
   </div>
@@ -1194,75 +1186,6 @@
         <span class="overlay-tag">Surroundings · Destination</span>
         <p class="overlay-caption">"The neighborhood is part of the stay. This is why people choose&nbsp;location."</p>
         <span class="overlay-type">Destination content · Blog & social</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DELIVERABLES -->
-<section class="deliverables-section">
-  <div class="section-wrap">
-    <div class="section-header">
-      <span class="section-label">What you receive</span>
-      <h2 class="section-title">A complete content package, ready to&nbsp;use</h2>
-    </div>
-  </div>
-  <div class="deliverables-grid">
-    <div class="deliverable-item">
-      <div class="deliverable-num">20+</div>
-      <div class="deliverable-title">Edited Still Photos</div>
-      <div class="deliverable-body">High-resolution DSLR images across interior rooms, amenities, exterior, and surrounding area. Shot and edited for web, OTA listings, print, and social use.</div>
-    </div>
-    <div class="deliverable-item">
-      <div class="deliverable-num">2</div>
-      <div class="deliverable-title">Short-Form Videos</div>
-      <div class="deliverable-body">30 to 90 second atmospheric walkthroughs, ready for Instagram Reels, your website, or OTA video features. Each one ends on a clear next step: where to book.</div>
-    </div>
-    <div class="deliverable-item">
-      <div class="deliverable-num">2</div>
-      <div class="deliverable-title">Orientations Per Shot</div>
-      <div class="deliverable-body">Both horizontal and vertical compositions for every key image, so your content works natively on every platform without cropping or compromise.</div>
-    </div>
-    <div class="deliverable-item">
-      <div class="deliverable-num">14</div>
-      <div class="deliverable-title">Day Delivery</div>
-      <div class="deliverable-body">Full edited delivery within 14 days of the stay. A first selection of hero images within 48 hours if you have an upcoming campaign deadline.</div>
-    </div>
-    <div class="deliverable-item">
-      <div class="deliverable-num">1</div>
-      <div class="deliverable-title">Cohesive Visual Style</div>
-      <div class="deliverable-body">Every image in the set is edited to a consistent palette and tone: warm, natural light. Your content will look like a brand, not a photo dump.</div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="process-section">
-  <div class="process-inner">
-    <div class="section-header">
-      <span class="section-label">How it works</span>
-      <h2 class="section-title">Simple from first email to final&nbsp;file</h2>
-    </div>
-    <div class="process-steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title">We Connect</div>
-        <div class="step-body">Book a 20-minute call to talk through your property, your content needs, and what a partnership would look like. No pressure, no pitch deck.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title">We Agree</div>
-        <div class="step-body">We confirm deliverables, dates, rates, and access in a simple one-page agreement, so you know exactly what you're getting.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-title">I Shoot</div>
-        <div class="step-body">I stay as a guest and document your property with intention: interiors, exteriors, details, surroundings, atmosphere. Everything on the list, and everything in between.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-title">You Receive</div>
-        <div class="step-body">A Google Drive folder with your full edited library arrives within 14 days. Every file labeled, sized, and ready to use. The content is yours, forever.</div>
       </div>
     </div>
   </div>
